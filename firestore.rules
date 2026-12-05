@@ -1,0 +1,349 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following Cloud Firestore
+// data structures for the bilingual Arabic/English academic GIS
+// research platform (Firestore Standard Edition):
+//
+// Collection: articles
+// Document ID: {articleId} (auto-generated or slug)
+// Fields:
+//   - title: string (required, 3..300 chars) - Primary article title
+//   - category: string (required, 2..80 chars) - Research discipline/category
+//   - year: int (required, 1950..2100) - Publication year
+//   - authors: string (required, 2..300 chars) - Author list
+//   - abstract: string (required, 10..8000 chars) - Scientific abstract or body
+//   - published: bool (required) - Public visibility flag
+//   - createdAt: timestamp (required, immutable on update) - Creation time
+//   - updatedAt: timestamp (required) - Last modification time
+//   - titleEn: string (optional, 0..300 chars) - English title
+//   - keywords: list (optional, size <= 15) - Research keywords
+//   - status: string (optional, 0..80 chars) - Publication/review status
+//   - pdfUrl: string (optional, 0..500 chars, empty or https://) - PDF/DOI URL
+//   - locationName: string (optional, 0..120 chars) - Study area label
+//   - lat: number | null (optional, -90..90) - Study area latitude
+//   - lng: number | null (optional, -180..180) - Study area longitude
+//   - highlights: list (optional, size <= 10) - Key study highlights
+//
+// Subcollection: articles/{articleId}/comments
+// Document ID: {commentId} (auto-generated)
+// Fields:
+//   - authorUid: string (required, immutable, == request.auth.uid on create)
+//   - authorName: string (required, immutable, 1..120 chars) - Denormalized name
+//   - body: string (required, 2..1500 chars) - Comment text
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//   - updatedAt: timestamp (optional on update only, == request.time)
+//
+// Collection: subscribers (Contains PII - Admin read/delete only)
+// Document ID: {subscriberId} (auto-generated)
+// Fields:
+//   - name: string (required, 2..120 chars) - Subscriber full name
+//   - email: string (required, 5..200 chars, valid email format) - Email address
+//   - affiliation: string (optional, 0..200 chars) - University/organization
+//   - interests: list (optional, size <= 10) - Research interest topics
+//   - uid: string | null (optional, null or == request.auth.uid if signed in)
+//   - createdAt: timestamp (required, == request.time) - Subscription timestamp
+//
+// Collection: users (Contains PII - Owner or Admin read only)
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - displayName: string | null (optional, 0..120 chars) - User display name
+//   - email: string | null (optional, empty or valid email 5..200 chars)
+//   - affiliation: string | null (optional, 0..200 chars) - Academic affiliation
+//   - photoURL: string | null (optional, 0..500 chars, empty or https://)
+//   - updatedAt: timestamp (required) - Profile update timestamp
+//   * Note: Role/admin fields are strictly prohibited from client writes.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the caller is an authorized platform administrator.
+    // Authority is derived ONLY from trusted Firebase Auth token claims
+    // or verified bootstrap administrator emails (never from Firestore data).
+    function isAdmin() {
+      return isAuthenticated() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        ('email_verified' in request.auth.token &&
+         request.auth.token.email_verified == true &&
+         'email' in request.auth.token &&
+         request.auth.token.email in [
+           'sobhigisrs@gmail.com',
+           'sobhi.abdelhameed@arts.psu.edu.eg'
+         ])
+      );
+    }
+
+    // Check if the authenticated caller owns the target user document
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Check if the authenticated caller matches a document's uid field
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.uid;
+    }
+
+    // Verify uid field on create is either absent or matches caller's UID
+    function uidUnchanged() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == request.auth.uid;
+    }
+
+    // Ensure uid field is not modified on update
+    function uidNotModified() {
+      return !('uid' in request.resource.data) ||
+             request.resource.data.uid == resource.data.uid;
+    }
+
+    // Validate that all required keys exist in incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that incoming document contains ONLY allowed keys (strict schema)
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Ensure specified immutable fields are unchanged on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate required string field with min/max length bounds
+    function validStringLength(data, field, minLen, maxLen) {
+      return data[field] is string &&
+             data[field].size() >= minLen &&
+             data[field].size() <= maxLen;
+    }
+
+    // Validate optional string field with min/max length bounds
+    function isValidOptionalString(data, field, minLen, maxLen) {
+      return !(field in data) || (
+        data[field] is string &&
+        data[field].size() >= minLen &&
+        data[field].size() <= maxLen
+      );
+    }
+
+    // Validate optional nullable string field with min/max length bounds
+    function isValidOptionalNullableString(data, field, minLen, maxLen) {
+      return !(field in data) ||
+             data[field] == null || (
+               data[field] is string &&
+               data[field].size() >= minLen &&
+               data[field].size() <= maxLen
+             );
+    }
+
+    // Validate email format and length bounds (double backslash for RE2 dot)
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 5 &&
+             email.size() <= 200 &&
+             email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    // Validate optional HTTPS URL (must be empty string or https://, max length)
+    function isValidOptionalHttpsUrl(data, field, maxLen) {
+      return !(field in data) || (
+        data[field] is string &&
+        data[field].size() <= maxLen &&
+        (data[field] == '' || data[field].matches('^https://.+'))
+      );
+    }
+
+    // Validate optional nullable HTTPS URL (null, empty string, or https://)
+    function isValidOptionalNullableHttpsUrl(data, field, maxLen) {
+      return !(field in data) ||
+             data[field] == null || (
+               data[field] is string &&
+               data[field].size() <= maxLen &&
+               (data[field] == '' || data[field].matches('^https://.+'))
+             );
+    }
+
+    // Validate list type and maximum size bound
+    function isValidList(listVal, maxSize) {
+      return listVal is list && listVal.size() <= maxSize;
+    }
+
+    // Validate optional list field with maximum size bound
+    function isValidOptionalList(data, field, maxSize) {
+      return !(field in data) || isValidList(data[field], maxSize);
+    }
+
+    // Validate optional geographic coordinate (null or number within bounds)
+    function isValidOptionalCoord(data, field, minVal, maxVal) {
+      return !(field in data) ||
+             data[field] == null || (
+               data[field] is number &&
+               data[field] >= minVal &&
+               data[field] <= maxVal
+             );
+    }
+
+    // Verify parent article exists and is publicly published (blocks orphaned subcollections)
+    function isParentArticlePublished(articleId) {
+      return exists(/databases/$(database)/documents/articles/$(articleId)) &&
+             get(/databases/$(database)/documents/articles/$(articleId)).data.published == true;
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update rules)
+    // ===============================================================
+
+    function isValidArticle(data) {
+      return hasOnlyAllowedFields([
+               'title', 'category', 'year', 'authors', 'abstract',
+               'published', 'createdAt', 'updatedAt',
+               'titleEn', 'keywords', 'status', 'pdfUrl',
+               'locationName', 'lat', 'lng', 'highlights'
+             ]) &&
+             hasRequiredFields([
+               'title', 'category', 'year', 'authors', 'abstract',
+               'published', 'createdAt', 'updatedAt'
+             ]) &&
+             validStringLength(data, 'title', 3, 300) &&
+             validStringLength(data, 'category', 2, 80) &&
+             data.year is int && data.year >= 1950 && data.year <= 2100 &&
+             validStringLength(data, 'authors', 2, 300) &&
+             validStringLength(data, 'abstract', 10, 8000) &&
+             data.published is bool &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             isValidOptionalString(data, 'titleEn', 0, 300) &&
+             isValidOptionalList(data, 'keywords', 15) &&
+             isValidOptionalString(data, 'status', 0, 80) &&
+             isValidOptionalHttpsUrl(data, 'pdfUrl', 500) &&
+             isValidOptionalString(data, 'locationName', 0, 120) &&
+             isValidOptionalCoord(data, 'lat', -90, 90) &&
+             isValidOptionalCoord(data, 'lng', -180, 180) &&
+             isValidOptionalList(data, 'highlights', 10);
+    }
+
+    function isValidCommentCreate(data) {
+      return hasOnlyAllowedFields(['authorUid', 'authorName', 'body', 'createdAt']) &&
+             hasRequiredFields(['authorUid', 'authorName', 'body', 'createdAt']) &&
+             data.authorUid is string &&
+             data.authorUid == request.auth.uid &&
+             validStringLength(data, 'authorName', 1, 120) &&
+             validStringLength(data, 'body', 2, 1500) &&
+             data.createdAt is timestamp &&
+             data.createdAt == request.time;
+    }
+
+    function isValidCommentUpdate(data) {
+      return hasOnlyAllowedFields(['authorUid', 'authorName', 'body', 'createdAt', 'updatedAt']) &&
+             hasRequiredFields(['authorUid', 'authorName', 'body', 'createdAt']) &&
+             request.resource.data.diff(resource.data).affectedKeys().hasOnly(['body', 'updatedAt']) &&
+             areImmutableFieldsUnchanged(['authorUid', 'authorName', 'createdAt']) &&
+             data.authorUid is string &&
+             data.authorUid == resource.data.authorUid &&
+             validStringLength(data, 'authorName', 1, 120) &&
+             data.authorName == resource.data.authorName &&
+             validStringLength(data, 'body', 2, 1500) &&
+             data.createdAt is timestamp &&
+             data.createdAt == resource.data.createdAt &&
+             (!('updatedAt' in data) || (data.updatedAt is timestamp && data.updatedAt == request.time));
+    }
+
+    function isValidSubscriber(data) {
+      return hasOnlyAllowedFields([
+               'name', 'email', 'affiliation', 'interests', 'uid', 'createdAt'
+             ]) &&
+             hasRequiredFields(['name', 'email', 'createdAt']) &&
+             validStringLength(data, 'name', 2, 120) &&
+             isValidEmail(data.email) &&
+             isValidOptionalString(data, 'affiliation', 0, 200) &&
+             isValidOptionalList(data, 'interests', 10) &&
+             (!('uid' in data) ||
+              data.uid == null ||
+              (isAuthenticated() && data.uid is string && data.uid == request.auth.uid)) &&
+             data.createdAt is timestamp &&
+             data.createdAt == request.time;
+    }
+
+    function isValidUserProfile(data) {
+      return hasOnlyAllowedFields([
+               'displayName', 'email', 'affiliation', 'photoURL', 'updatedAt'
+             ]) &&
+             hasRequiredFields(['updatedAt']) &&
+             isValidOptionalNullableString(data, 'displayName', 0, 120) &&
+             (!('email' in data) ||
+              data.email == null ||
+              data.email == '' ||
+              isValidEmail(data.email)) &&
+             isValidOptionalNullableString(data, 'affiliation', 0, 200) &&
+             isValidOptionalNullableHttpsUrl(data, 'photoURL', 500) &&
+             data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Research Articles & Blog Posts
+    // Public queries MUST filter by where('published', '==', true).
+    match /articles/{articleId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidArticle(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidArticle(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['createdAt']) &&
+                       request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+
+      // Scientific Discussion Comments (Scoped to parent article)
+      match /comments/{commentId} {
+        allow read: if isParentArticlePublished(articleId) || isAdmin();
+        allow create: if isAuthenticated() &&
+                         isParentArticlePublished(articleId) &&
+                         isValidCommentCreate(request.resource.data);
+        allow update: if isAuthenticated() &&
+                         request.auth.uid == resource.data.authorUid &&
+                         isParentArticlePublished(articleId) &&
+                         isValidCommentUpdate(request.resource.data);
+        allow delete: if (isAuthenticated() && request.auth.uid == resource.data.authorUid) ||
+                         isAdmin();
+      }
+    }
+
+    // Newsletter Subscribers (PII-protected: admin-only read/delete, immutable)
+    match /subscribers/{subscriberId} {
+      allow read: if isAdmin();
+      allow create: if isValidSubscriber(request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    // User Profiles (PII-protected: owner or admin read, owner-only write, no role fields)
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      allow update: if isOwner(userId) && isValidUserProfile(request.resource.data);
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // ===============================================================
+    // Default Deny Catch-All
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
