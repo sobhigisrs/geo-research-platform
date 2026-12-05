@@ -1,11 +1,13 @@
 import { ADMIN_EMAILS, FIREBASE_CONFIG, isFirebaseConfigured } from "./firebase-config.js";
 import { SEED_ARTICLES } from "./catalog-data.js";
+import { CAT_LABELS_EN, UI_STRINGS, CV_HTML_EN } from "./i18n.js";
 
 const STORAGE_KEYS = {
-  articles: "geo_platform_articles_v2",
+  articles: "geo_platform_articles_v3",
   subscribers: "geo_platform_subscribers_v1",
   comments: "geo_platform_comments_v1",
   demoUser: "geo_platform_demo_user_v1",
+  lang: "geo_platform_lang_v1",
 };
 
 // ============================================================================
@@ -13,6 +15,8 @@ const STORAGE_KEYS = {
 // ============================================================================
 const state = {
   mode: isFirebaseConfigured() ? "firebase" : "demo",
+  lang: localStorage.getItem(STORAGE_KEYS.lang) === "en" ? "en" : "ar",
+  cvHtmlAr: "",
   user: null,
   articles: [],
   subscribers: [],
@@ -24,6 +28,123 @@ const state = {
   markersLayer: null,
   fb: null,
 };
+
+function t(key) {
+  return UI_STRINGS[state.lang]?.[key] ?? UI_STRINGS.ar[key] ?? "";
+}
+
+function localizedField(a, arKey, enKey) {
+  if (state.lang === "en" && a[enKey]) return a[enKey];
+  return a[arKey] || a[enKey] || "";
+}
+
+function localizedCat(cat) {
+  return state.lang === "en" ? CAT_LABELS_EN[cat] || cat : cat;
+}
+
+function bindCvControls() {
+  document.querySelectorAll("[data-cv-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.cvTab;
+      document.querySelectorAll("[data-cv-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".cv-pane").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(`cvTab-${target}`)?.classList.remove("hidden");
+    });
+  });
+  document.getElementById("printCvBtn")?.addEventListener("click", () => window.print());
+}
+
+function applyLanguage() {
+  const isEn = state.lang === "en";
+  document.documentElement.lang = isEn ? "en" : "ar";
+  document.documentElement.dir = isEn ? "ltr" : "rtl";
+  document.title = t("pageTitle");
+
+  const setText = (sel, val) => {
+    const el = document.querySelector(sel);
+    if (el) el.textContent = val;
+  };
+  const setHtml = (sel, val) => {
+    const el = document.querySelector(sel);
+    if (el) el.innerHTML = val;
+  };
+
+  setText(".brand-text strong", t("brandTitle"));
+  setText(".brand-text small", t("brandSub"));
+  setText('.nav-links a[href="#research"]', t("navResearch"));
+  setText('.nav-links a[href="#gis-map"]', t("navMap"));
+  setText('.nav-links a[href="#cv"]', t("navCv"));
+  setText('.nav-links a[href="#subscribe"]', t("navSubscribe"));
+  setText("#langToggleBtn", t("langToggle"));
+  setText("#adminNavBtn", t("adminBtn"));
+  const modeBadge = document.getElementById("modeBadge");
+  if (modeBadge) modeBadge.textContent = state.mode === "firebase" ? t("modeLive") : t("modeDemo");
+
+  setText(".hero-kicker", t("heroKicker"));
+  setText(".hero h1", t("heroH1"));
+  setHtml(".hero-lead", t("heroLead"));
+  setText('.hero-cta a[href="#research"]', t("ctaResearch"));
+  setText('.hero-cta a[href="#cv"]', t("ctaCv"));
+  setText('.hero-cta a[href="#subscribe"]', t("ctaSubscribe"));
+  const statSpans = document.querySelectorAll(".stats-row .stat-item span");
+  if (statSpans.length >= 3) {
+    statSpans[0].textContent = t("statArticlesLbl");
+    statSpans[1].textContent = t("statRegionsLbl");
+    statSpans[2].textContent = t("statSubsLbl");
+  }
+  setText(".researcher-badge", t("cardBadge"));
+  setText(".hero-card h2", t("cardName"));
+  setText(".researcher-role", t("cardRole"));
+  const focusUl = document.querySelector(".focus-list");
+  if (focusUl) focusUl.innerHTML = t("focusItems").map((x) => `<li>${escapeHtml(x)}</li>`).join("");
+
+  setText("#research .section-head h2", t("resHeading"));
+  setText("#research .section-head p", t("resSub"));
+  const searchInp = document.getElementById("searchInput");
+  if (searchInp) searchInp.placeholder = t("searchPh");
+  const sortOpts = document.querySelectorAll("#sortSelect option");
+  if (sortOpts.length >= 3) {
+    sortOpts[0].textContent = t("sortNewest");
+    sortOpts[1].textContent = t("sortOldest");
+    sortOpts[2].textContent = t("sortTitle");
+  }
+  document.querySelectorAll("#categoryChips .chip").forEach((chip) => {
+    const rawCat = chip.dataset.cat;
+    chip.textContent = isEn ? CAT_LABELS_EN[rawCat] || rawCat : rawCat === "الكل" ? "الكل (25)" : rawCat;
+  });
+  setText("#emptyState", t("emptyState"));
+
+  setText("#gis-map .section-head h2", t("mapHeading"));
+  setText("#gis-map .section-head p", t("mapSub"));
+
+  const cvShell = document.querySelector(".cv-shell");
+  if (cvShell && state.cvHtmlAr) {
+    cvShell.innerHTML = isEn ? CV_HTML_EN : state.cvHtmlAr;
+    bindCvControls();
+  }
+
+  setText("#subscribe .pill-gold", t("subBadge"));
+  setText("#subscribe .subscribe-info h2", t("subHeading"));
+  setText("#subscribe .subscribe-info p", t("subDesc"));
+  const perks = document.querySelector(".subscribe-perks");
+  if (perks) perks.innerHTML = t("subPerks").map((p) => `<span>${escapeHtml(p)}</span>`).join("");
+  setText('label[for="subName"]', t("subNameLbl"));
+  setText('label[for="subEmail"]', t("subEmailLbl"));
+  setText('label[for="subAffiliation"]', t("subAffLbl"));
+  setText(".interests-group legend", t("subIntLegend"));
+  setText('#subscribeForm button[type="submit"]', t("subSubmit"));
+
+  const footP = document.querySelector(".footer-inner p");
+  if (footP) footP.innerHTML = `© <span id="yearNow">${new Date().getFullYear()}</span> ${escapeHtml(t("footerCopy"))}`;
+  setText('.footer-links a[href="#research"]', t("navResearch"));
+  setText('.footer-links a[href="#gis-map"]', t("navMap"));
+  setText('.footer-links a[href="#cv"]', t("navCv"));
+  setText('.footer-links a[href="#subscribe"]', t("navSubscribe"));
+
+  updateAuthUI();
+  renderArticles();
+  renderMapMarkers();
+}
 
 function isAdminUser(user) {
   if (!user || !user.email) return false;
@@ -331,26 +452,32 @@ function renderArticles() {
 
   grid.innerHTML = items
     .map((a) => {
-      const kws = (a.keywords || [])
+      const kwsArr = state.lang === "en" && a.keywordsEn?.length ? a.keywordsEn : a.keywords || [];
+      const kws = kwsArr
         .slice(0, 4)
         .map((k) => `<span class="kw">${escapeHtml(k)}</span>`)
         .join("");
-      const draftTag = a.published === false ? `<span class="status-pill">مسودة خاصة</span>` : "";
+      const draftTag =
+        a.published === false ? `<span class="status-pill">${state.lang === "en" ? "Draft" : "مسودة خاصة"}</span>` : "";
+      const titleTxt = localizedField(a, "title", "titleEn");
+      const absTxt = localizedField(a, "abstract", "abstractEn");
+      const statusTxt = localizedField(a, "status", "statusEn") || a.year;
+      const locTxt = localizedField(a, "locationName", "locationNameEn") || localizedField(a, "authors", "authorsEn");
       return `
         <article class="article-card">
           <div>
             <div class="card-meta-top">
-              <span class="tag">${escapeHtml(a.category)}</span>
-              <span>${draftTag} <span class="status-pill">${escapeHtml(a.status || a.year)}</span></span>
+              <span class="tag">${escapeHtml(localizedCat(a.category))}</span>
+              <span>${draftTag} <span class="status-pill">${escapeHtml(statusTxt)}</span></span>
             </div>
-            <h3>${escapeHtml(a.title)}</h3>
-            <p class="article-excerpt">${escapeHtml(a.abstract)}</p>
+            <h3>${escapeHtml(titleTxt)}</h3>
+            <p class="article-excerpt">${escapeHtml(absTxt)}</p>
           </div>
           <div>
             <div class="kw-row">${kws}</div>
             <div class="card-foot">
-              <span>${escapeHtml(a.locationName || a.authors)} • ${escapeHtml(a.year)}</span>
-              <button class="btn btn-outline-dark" data-read-id="${escapeHtml(a.id)}" type="button">قراءة الملخص</button>
+              <span>${escapeHtml(locTxt)} • ${escapeHtml(a.year)}</span>
+              <button class="btn btn-outline-dark" data-read-id="${escapeHtml(a.id)}" type="button">${escapeHtml(t("readAbstract"))}</button>
             </div>
           </div>
         </article>`;
@@ -393,12 +520,14 @@ function renderMapMarkers() {
       fillOpacity: 0.92,
     });
     const popupEl = document.createElement("div");
-    popupEl.style.direction = "rtl";
-    popupEl.style.fontFamily = "Cairo, sans-serif";
+    popupEl.style.direction = state.lang === "en" ? "ltr" : "rtl";
+    popupEl.style.fontFamily = state.lang === "en" ? "Segoe UI, sans-serif" : "Cairo, sans-serif";
+    const popTitle = localizedField(a, "title", "titleEn");
+    const popLoc = localizedField(a, "locationName", "locationNameEn") || popTitle;
     popupEl.innerHTML = `
-      <strong>${escapeHtml(a.locationName || a.title)}</strong><br/>
-      <small>${escapeHtml(a.title.slice(0, 95))}${a.title.length > 95 ? "..." : ""}</small><br/>
-      <button type="button" class="btn btn-primary" style="margin-top:6px;padding:4px 10px;font-size:12px;">عرض تفاصيل الدراسة</button>
+      <strong>${escapeHtml(popLoc)}</strong><br/>
+      <small>${escapeHtml(popTitle.slice(0, 95))}${popTitle.length > 95 ? "..." : ""}</small><br/>
+      <button type="button" class="btn btn-primary" style="margin-top:6px;padding:4px 10px;font-size:12px;">${escapeHtml(t("mapPopupBtn"))}</button>
     `;
     popupEl.querySelector("button").addEventListener("click", () => openArticleReader(a.id));
     marker.bindPopup(popupEl);
@@ -413,35 +542,45 @@ async function openArticleReader(id) {
   const a = state.articles.find((x) => x.id === id);
   if (!a) return;
   const bodyEl = document.getElementById("articleModalBody");
-  const citation = `${a.authors} (${a.year}). ${a.title}.${a.journal ? " " + a.journal + "." : ""}`;
+  const isEn = state.lang === "en";
+  const primaryTitle = localizedField(a, "title", "titleEn");
+  const secondaryTitle = isEn ? a.title : a.titleEn;
+  const authorsTxt = localizedField(a, "authors", "authorsEn");
+  const journalTxt = localizedField(a, "journal", "journalEn");
+  const statusTxt = localizedField(a, "status", "statusEn") || a.year;
+  const locTxt = localizedField(a, "locationName", "locationNameEn");
+  const absTxt = localizedField(a, "abstract", "abstractEn");
+  const kwsArr = isEn && a.keywordsEn?.length ? a.keywordsEn : a.keywords || [];
+
+  const citation = `${authorsTxt} (${a.year}). ${primaryTitle}.${journalTxt ? " " + journalTxt + "." : ""}`;
   const comments = await fetchComments(a.id);
 
   bodyEl.innerHTML = `
     <div class="card-meta-top" style="margin-bottom:0.5rem;">
-      <span class="tag">${escapeHtml(a.category)}</span>
-      <span class="status-pill">${escapeHtml(a.status || a.year)}</span>
+      <span class="tag">${escapeHtml(localizedCat(a.category))}</span>
+      <span class="status-pill">${escapeHtml(statusTxt)}</span>
     </div>
-    <h2 id="modalTitle" style="margin:0.2rem 0 0.4rem;color:var(--green-banner);">${escapeHtml(a.title)}</h2>
-    ${a.titleEn ? `<p class="reader-title-en">${escapeHtml(a.titleEn)}</p>` : ""}
-    <p class="muted"><strong>المؤلفون:</strong> ${escapeHtml(a.authors)} • <strong>السنة:</strong> ${escapeHtml(a.year)} ${a.locationName ? `• <strong>منطقة الدراسة:</strong> ${escapeHtml(a.locationName)}` : ""}</p>
-    ${a.journal ? `<p class="muted" style="margin-top:-0.3rem;"><strong>جهة النشر:</strong> ${escapeHtml(a.journal)}</p>` : ""}
-    <div class="reader-abstract">${escapeHtml(a.abstract)}</div>
-    <div class="kw-row" style="margin-top:0.85rem;">${(a.keywords || []).map((k) => `<span class="kw"># ${escapeHtml(k)}</span>`).join("")}</div>
+    <h2 id="modalTitle" style="margin:0.2rem 0 0.4rem;color:var(--green-banner);">${escapeHtml(primaryTitle)}</h2>
+    ${secondaryTitle && secondaryTitle !== primaryTitle ? `<p class="reader-title-en" style="direction:${isEn ? "rtl" : "ltr"};text-align:${isEn ? "right" : "left"};">${escapeHtml(secondaryTitle)}</p>` : ""}
+    <p class="muted"><strong>${escapeHtml(t("readerAuthors"))}</strong> ${escapeHtml(authorsTxt)} • <strong>${escapeHtml(t("readerYear"))}</strong> ${escapeHtml(a.year)} ${locTxt ? `• <strong>${escapeHtml(t("readerRegion"))}</strong> ${escapeHtml(locTxt)}` : ""}</p>
+    ${journalTxt ? `<p class="muted" style="margin-top:-0.3rem;"><strong>${escapeHtml(t("readerJournal"))}</strong> ${escapeHtml(journalTxt)}</p>` : ""}
+    <div class="reader-abstract">${escapeHtml(absTxt)}</div>
+    <div class="kw-row" style="margin-top:0.85rem;">${kwsArr.map((k) => `<span class="kw"># ${escapeHtml(k)}</span>`).join("")}</div>
     <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
-      ${a.pdfUrl ? `<a class="btn btn-primary" href="${escapeHtml(a.pdfUrl)}" target="_blank" rel="noopener noreferrer">فتح / تحميل ملف البحث (PDF)</a>` : ""}
-      <button id="copyCitationBtn" class="btn btn-outline-dark" type="button">نسخ التوثيق (APA)</button>
+      ${a.pdfUrl ? `<a class="btn btn-primary" href="${escapeHtml(a.pdfUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t("readerPdf"))}</a>` : ""}
+      <button id="copyCitationBtn" class="btn btn-outline-dark" type="button">${escapeHtml(t("readerCopyCite"))}</button>
     </div>
-    <div class="citation-box"><strong>التوثيق المقترح:</strong><br/><span>${escapeHtml(citation)}</span></div>
+    <div class="citation-box"><strong>${escapeHtml(t("readerCiteTitle"))}</strong><br/><span>${escapeHtml(citation)}</span></div>
 
     <div class="comments-section">
-      <h3>النقاش والتعليقات العلمية (${comments.length})</h3>
+      <h3>${escapeHtml(t("readerCommentsTitle"))} (${comments.length})</h3>
       ${
         state.user
           ? `<form id="commentForm" style="display:grid;gap:0.5rem;margin-bottom:1rem;">
-              <textarea id="commentBody" rows="2" required minlength="2" maxlength="1500" placeholder="أضف تعليقك العلمي أو سؤالك للباحث..."></textarea>
-              <div><button class="btn btn-primary" type="submit">نشر التعليق</button> <span id="commentStatus" class="form-status"></span></div>
+              <textarea id="commentBody" rows="2" required minlength="2" maxlength="1500" placeholder="${escapeHtml(t("readerCommentPh"))}"></textarea>
+              <div><button class="btn btn-primary" type="submit">${escapeHtml(t("readerPostComment"))}</button> <span id="commentStatus" class="form-status"></span></div>
              </form>`
-          : `<p class="muted">للمشاركة في النقاش العلمي وإضافة تعليق، يرجى <button id="loginToCommentBtn" class="btn btn-outline-dark" type="button" style="padding:0.2rem 0.65rem;font-size:0.82rem;">تسجيل الدخول</button>.</p>`
+          : `<p class="muted">${escapeHtml(t("readerLoginPrompt"))} <button id="loginToCommentBtn" class="btn btn-outline-dark" type="button" style="padding:0.2rem 0.65rem;font-size:0.82rem;">${escapeHtml(t("readerLoginBtn"))}</button>.</p>`
       }
       <div id="commentsList">
         ${
@@ -455,7 +594,7 @@ async function openArticleReader(id) {
                 </div>`
                 )
                 .join("")
-            : `<p class="muted">لا توجد تعليقات بعد. كن أول من يشارك برأيه العلمي.</p>`
+            : `<p class="muted">${escapeHtml(t("readerNoComments"))}</p>`
         }
       </div>
     </div>
@@ -464,7 +603,7 @@ async function openArticleReader(id) {
   bodyEl.querySelector("#copyCitationBtn")?.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(citation);
-      bodyEl.querySelector("#copyCitationBtn").textContent = "تم نسخ التوثيق ✓";
+      bodyEl.querySelector("#copyCitationBtn").textContent = t("readerCopied");
     } catch {
       // ignore clipboard errors
     }
@@ -513,7 +652,7 @@ function updateAuthUI() {
     quickAdd.classList.toggle("hidden", !isAdmin);
     openAdminFromAuth.classList.toggle("hidden", !isAdmin);
   } else {
-    authBtn.textContent = "دخول / اشتراك";
+    authBtn.textContent = t("authBtnOut");
     loggedInView.classList.add("hidden");
     loggedOutView.classList.remove("hidden");
     adminBtn.classList.add("hidden");
@@ -842,18 +981,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     downloadFile("geo-platform-subscribers.csv", csv, "text/csv;charset=utf-8");
   });
 
-  // CV Interactive Tabs & Print PDF
-  document.querySelectorAll("[data-cv-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.cvTab;
-      document.querySelectorAll("[data-cv-tab]").forEach((b) => b.classList.toggle("active", b === btn));
-      document.querySelectorAll(".cv-pane").forEach((p) => p.classList.add("hidden"));
-      document.getElementById(`cvTab-${target}`)?.classList.remove("hidden");
-    });
-  });
-  document.getElementById("printCvBtn")?.addEventListener("click", () => {
-    window.print();
+  // Save Arabic CV markup & wire bilingual switcher + CV controls
+  state.cvHtmlAr = document.querySelector(".cv-shell")?.innerHTML || "";
+  bindCvControls();
+  document.getElementById("langToggleBtn")?.addEventListener("click", () => {
+    state.lang = state.lang === "ar" ? "en" : "ar";
+    localStorage.setItem(STORAGE_KEYS.lang, state.lang);
+    applyLanguage();
   });
 
   await initBackend();
+  applyLanguage();
 });

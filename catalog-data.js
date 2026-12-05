@@ -1,4 +1,4 @@
-// الكتالوج الرسمي الموثق لأبحاث ورسائل وكتب د. صبحي عبد الحميد عبد الجواد (25 عملاً علمياً)
+// الكتالوج الرسمي الموثق ثنائي اللغة (عربي/إنجليزي) لأبحاث ورسائل وكتب د. صبحي عبد الحميد عبد الجواد
 export const SEED_ARTICLES = [
   {
     "id": "sinai-graph-connectivity-2027",
@@ -24,7 +24,20 @@ export const SEED_ARTICLES = [
     "lng": 33.8,
     "published": true,
     "createdAt": "2026-12-05T12:00:00Z",
-    "updatedAt": "2026-12-05T12:00:00Z"
+    "updatedAt": "2026-12-05T12:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad et al.",
+    "statusEn": "International — Journal of Arid Land (Forthcoming 2027)",
+    "journalEn": "Journal of Arid Land, Vol. 9, Article Jal20260003.R4",
+    "locationNameEn": "North Sinai, Egypt",
+    "abstractEn": "An international peer-reviewed study investigating how graph-theory-based spatial connectivity and landscape fragmentation shape plant diversity patterns across the hyper-arid drylands of North Sinai over two decades using remote sensing and geospatial analytics.",
+    "keywordsEn": [
+      "Graph Theory",
+      "Landscape Fragmentation",
+      "Plant Diversity",
+      "North Sinai",
+      "Arid Lands",
+      "GIS"
+    ]
   },
   {
     "id": "portsaid-pluvial-2026",
@@ -50,7 +63,20 @@ export const SEED_ARTICLES = [
     "lng": 32.3019,
     "published": true,
     "createdAt": "2026-12-05T10:00:00Z",
-    "updatedAt": "2026-12-05T10:00:00Z"
+    "updatedAt": "2026-12-05T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Applied Research (2026)",
+    "journalEn": "Applied Geomorphology & Urban Hydrology Research — Port Said University (2026)",
+    "locationNameEn": "Port Said City, Egypt",
+    "abstractEn": "This study addresses pluvial flooding in Port Said City as the outcome of the interaction between a flat, low-lying coastal geomorphological setting, urban expansion through land reclamation at the expense of Lake Manzala, and deficiencies in drainage network efficiency. It relies on an integrated dynamic geomorphological framework combining a high-resolution urban hydrological DEM, morphometric indicators (road slope, curvature, flow direction/accumulation, Topographic Wetness Index), Blue-Spot analysis, PlanetScope-derived runoff coefficient (average 0.774), IDF rainfall scenarios (15, 30, 50, and 75 mm), and AHP multi-criteria evaluation (CR = 0.0017).\n\nThe results identified 3,439 flood hotspots with ~1.91 million m³ storage capacity, flooded road coverage rising from 12.4% to 34.2%, and proposed 250 stormwater sumps, 199 connecting links (24.58 km), 266 vacant detention sites (NbS), and a generalizable GIS toolset for coastal cities.",
+    "keywordsEn": [
+      "Pluvial Flooding",
+      "Applied Geomorphology",
+      "Blue-Spot Analysis",
+      "AHP",
+      "GIS",
+      "Port Said"
+    ]
   },
   {
     "id": "uci-cooling-parks-2026",
@@ -75,7 +101,19 @@ export const SEED_ARTICLES = [
     "lng": 31.219,
     "published": true,
     "createdAt": "2026-11-15T10:00:00Z",
-    "updatedAt": "2026-11-15T10:00:00Z"
+    "updatedAt": "2026-11-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad et al.",
+    "statusEn": "International — Sustainable Cities and Society (2026)",
+    "journalEn": "Sustainable Cities and Society, Vol. 9, Article SCSI-D-26-12634 (2026)",
+    "locationNameEn": "Greater Cairo, Egypt",
+    "abstractEn": "An international study evaluating urban park cooling dynamics in a hyper-arid megacity using multi-temporal Landsat data to quantify Urban Cool Island (UCI) intensity, cooling extent, spatial efficiency, and greening–cooling sensitivity.",
+    "keywordsEn": [
+      "Urban Cool Island",
+      "Urban Parks",
+      "Landsat",
+      "Urban Climate",
+      "Greening-Cooling Sensitivity"
+    ]
   },
   {
     "id": "wildfire-frontiers-2026",
@@ -101,7 +139,20 @@ export const SEED_ARTICLES = [
     "lng": 7.1433,
     "published": true,
     "createdAt": "2026-05-13T10:00:00Z",
-    "updatedAt": "2026-05-13T10:00:00Z"
+    "updatedAt": "2026-05-13T10:00:00Z",
+    "authorsEn": "Oussama Meghithi, Aliat Toufik, Afnan A. Alturki, Nazih Y. Rebouh, Erkin Kholiyarov, Mirjalol Ismoilov, Sobhi Abdelhameed Abdeljawad, Youssef M. Youssef, Mohamed S. Shokr",
+    "statusEn": "Open Access — Frontiers (May 2026)",
+    "journalEn": "Frontiers in Forests and Global Change, Vol. 9, Article 1809572 (May 2026) — DOI: 10.3389/ffgc.2026.1809572",
+    "locationNameEn": "Ouled Yagoub Forest, Khenchela, Algeria",
+    "abstractEn": "Wildfires are among the most serious disturbances affecting semi-arid Mediterranean forest ecosystems, where abrupt fire-induced damage coexists with gradual vegetation dieback driven by drought, soil degradation, and environmental stressors. This open-access study assessed wildfire severity and vegetation decline in Ouled Yagoub State Forest (Khenchela Province, northeastern Algeria) between 2019 and 2022 using a multi-index remote sensing approach with cloud-free Landsat 8 OLI and Sentinel-2 imagery processed in Google Earth Engine.",
+    "keywordsEn": [
+      "Wildfire Severity",
+      "Vegetation Dieback",
+      "Google Earth Engine",
+      "Sentinel-2",
+      "Landsat 8",
+      "Algeria"
+    ]
   },
   {
     "id": "jazan-flashflood-2026",
@@ -127,7 +178,20 @@ export const SEED_ARTICLES = [
     "lng": 42.5511,
     "published": true,
     "createdAt": "2026-10-15T10:00:00Z",
-    "updatedAt": "2026-10-15T10:00:00Z"
+    "updatedAt": "2026-10-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published — Aswan University (Oct 2026)",
+    "journalEn": "Journal of the Faculty of Arts, Aswan University, Vol. 24, Issue 1, October 2026",
+    "locationNameEn": "Jazan Province, Saudi Arabia",
+    "abstractEn": "Jazan region is one of the most flood-prone areas in Saudi Arabia due to its geographical nature and seasonal climate characterized by heavy and sudden rainfall, making the electrical infrastructure in this region exposed to severe risks ranging from direct equipment damage to power service interruptions. This research aims to develop an integrated methodology for monitoring and identifying sites threatened by flood risk in Jazan region and assessing their impact on electrical equipment using remote sensing and geographic information systems.\n\nAn integrated methodology was adopted combining Google Earth Engine (GEE) for cloud-based processing of spatial and hydrological data, and ArcGIS Pro for advanced spatial analysis and overlay with electrical infrastructure layers. The data used included Digital Elevation Model (DEM), rainfall data (GPM/CHIRPS), Sentinel-2 and Landsat imagery for computing NDWI and NDMI indices, and land cover layers. Results showed that areas located in main wadi channels (Wadi Jazan, Wadi Bish, Wadi Damad) and topographic depressions represent the highest risk percentage, and that integration between the two platforms provides an effective model for early monitoring and risk assessment on electrical equipment.",
+    "keywordsEn": [
+      "Flash Floods",
+      "Jazan",
+      "Electrical Assets",
+      "Google Earth Engine",
+      "ArcGIS Pro",
+      "Spatial Analysis"
+    ]
   },
   {
     "id": "coastal-trends-egypt-2026",
@@ -153,7 +217,20 @@ export const SEED_ARTICLES = [
     "lng": 31.81,
     "published": true,
     "createdAt": "2026-10-13T10:00:00Z",
-    "updatedAt": "2026-10-13T10:00:00Z"
+    "updatedAt": "2026-10-13T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published Review — Aswan University (Oct 2026)",
+    "journalEn": "Journal of the Faculty of Arts, Aswan University, Vol. 24, Issue 1, October 2026",
+    "locationNameEn": "Egyptian Coastlines",
+    "abstractEn": "This review study analyzes recent global trends in coastal change research with focused application to Egypt using quantitative bibliometric analysis, Gap Analysis, SWOT, and VOSviewer. It highlights the rapid expansion of GIS, remote sensing, multi-temporal shoreline monitoring, and machine/deep learning approaches, identifies key research and coastal-management gaps, and recommends integrated geospatial databases to support sustainable coastal zone governance.",
+    "keywordsEn": [
+      "Shoreline Change",
+      "Coastal Erosion",
+      "Bibliometric Analysis",
+      "VOSviewer",
+      "SWOT",
+      "Sea-Level Rise"
+    ]
   },
   {
     "id": "greater-cairo-thermal-2026",
@@ -178,7 +255,19 @@ export const SEED_ARTICLES = [
     "lng": 31.2357,
     "published": true,
     "createdAt": "2026-07-15T10:00:00Z",
-    "updatedAt": "2026-07-15T10:00:00Z"
+    "updatedAt": "2026-07-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published — Fayoum University (Jul 2026)",
+    "journalEn": "Journal of the Faculty of Arts, Fayoum University, Vol. 18, Issue 2, July 2026",
+    "locationNameEn": "Greater Cairo Region, Egypt",
+    "abstractEn": "This study investigates urban thermal transformations and environmental stress across the Greater Cairo Region over 2000–2025 by integrating Landsat thermal archives, GIS spatial-temporal analytics, and GeoAI methods. Results reveal pronounced spatial variations in Land Surface Temperature (LST) across governorates, traditional urban cores, new desert cities, and agricultural fringes driven by urban density, surface materials, and vegetation loss.",
+    "keywordsEn": [
+      "Land Surface Temperature (LST)",
+      "Urban Heat Island",
+      "Urban Thermal Transformations",
+      "GeoAI",
+      "Greater Cairo"
+    ]
   },
   {
     "id": "continental-shelf-2025",
@@ -204,7 +293,20 @@ export const SEED_ARTICLES = [
     "lng": 29.5,
     "published": true,
     "createdAt": "2025-04-15T10:00:00Z",
-    "updatedAt": "2025-04-15T10:00:00Z"
+    "updatedAt": "2025-04-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published — New Valley University (Apr 2025)",
+    "journalEn": "Journal of the Faculty of Arts, New Valley University, Vol. 11, Issue 21 (Part 2), April 2025, pp. 74–112 (ISSN: 2536-9687)",
+    "locationNameEn": "Northern Egyptian Continental Shelf",
+    "abstractEn": "The continental shelf along Egypt’s northern coast is one of the most prominent geomorphological features forming the submerged continental extension beneath marine waters. It stretches for 1,159.6 km, extending from the shoreline to a depth of    -522 m, with a total area of 33,936.3 km². According to the 2024 GEBCO analysis, it exhibits significant diversity in its morphological forms and environmental and geological characteristics.\n\nThe continental shelf is characterized as a dynamic environment shaped by tectonic processes and subjected to erosion and deposition during eustatic sea-level oscillations in the Quaternary period. These processes have produced diverse landforms containing natural resources of strategic importance. The study relied on the latest geomatics and Geographic Information Systems (GIS) technologies, supported by accurate data from global bathymetric charts (GEBCO) for 2008 and 2024, Sentinel-2 satellite imagery, and specialized geological and marine maps.\n\nThis enabled the production of detailed geomorphological maps and the precise analysis of spatial and temporal changes, facilitating the identification of geomorphological features, slope patterns, dominant orientations, and topographic variations.\n\nThe northern continental shelf of Egypt was divided into three sectors: The western sector: Relatively narrow and steep in certain parts. The central (deltaic) sector: Broad and gently sloping due to the deposition of Nile sediments carried by annual floods prior to the construction of the High Dam, The eastern sector: More topographically diverse.\n\nAnalysis of area classes from the contour map showed that the 0–50 m depth range is the most dominant, with slopes ranging from 0–2°, The deeper classes represent the continental slope, Some sections of the eastern sector’s continental shelf displayed evidence of erosion, which may be attributed to natural processes such as oblique marine currents intersecting the coastline, submarine landslides, or human activities related to coastal development projects.",
+    "keywordsEn": [
+      "Continental Shelf",
+      "Geomorphology",
+      "GIS",
+      "Geomatics",
+      "Sea-Level Change",
+      "Submerged Features"
+    ]
   },
   {
     "id": "damietta-branch-2024",
@@ -229,7 +331,19 @@ export const SEED_ARTICLES = [
     "lng": 31.3785,
     "published": true,
     "createdAt": "2024-12-15T10:00:00Z",
-    "updatedAt": "2024-12-15T10:00:00Z"
+    "updatedAt": "2024-12-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published — New Valley University (Dec 2024)",
+    "journalEn": "Journal of the Faculty of Arts, New Valley University, Vol. 10, Issue 20, December 2024, pp. 1078–1141 (ISSN: 2536-9687)",
+    "locationNameEn": "Damietta Branch, Nile Delta, Egypt",
+    "abstractEn": "The course of the Damietta Branch occupies a spatial area of 53.3 km², according to the results of the NDWI index analysis on the Rapid Eye satellite image captured in 2025 The length of the branch is approximately 243.5 km, while its straight-line length is 170.6 km, indicating a highly meandering course. The branch originates at an elevation of 30 meters above sea level, with an average gradient of 0.17 meters per kilometer and a slope degree of 10.5°, The average width of the course is 385 meters, with an average depth of -10 meters.\n\nThe evaporation rate ranges between 4.89–5.18 mm/month. There are 30 bridges, with an average height of 8 meters, and 78 islands, covering a total area of 2.7 km², which accounts for 5% of the watercourse’s area, mostly concentrated in the southern section. The average water flow velocity is 0.70 m/s.\n\nThe eastern bank is characterized by intense erosion, accounting for 65.8%, with the highest rates in the north. In contrast, the western bank is dominated by sediment deposition, at 34.2%, primarily in the south. The average annual discharge is 23.8 million m³.\n\nA total of 218 irrigation canals is fed by the branch, with 121 canals on the eastern side and 98 canals on the western side, with intake widths varying between 10–25 meters. This reduces the water discharge volume northward, influencing the geomorphological processes of the watercourse.",
+    "keywordsEn": [
+      "Damietta Branch",
+      "Fluvial Geomorphology",
+      "NDWI",
+      "Geomatics",
+      "Spatiotemporal Changes"
+    ]
   },
   {
     "id": "heliopolis-green-geoai-2024",
@@ -254,7 +368,19 @@ export const SEED_ARTICLES = [
     "lng": 31.3296,
     "published": true,
     "createdAt": "2024-09-15T10:00:00Z",
-    "updatedAt": "2024-09-15T10:00:00Z"
+    "updatedAt": "2024-09-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad, Dr. Eman Fouad Mohamed Ahmed",
+    "statusEn": "Published — Arab Union for Sustainable Development (2024)",
+    "journalEn": "International Journal of Scientific Research & Sustainable Development, Vol. 7, Issue 1, 2024, pp. 298–314 (ISSN: 2537-0715)",
+    "locationNameEn": "Heliopolis District, Cairo, Egypt",
+    "abstractEn": "The study addressed the evaluation of the role of geospatial artificial intelligence in monitoring the spatiotemporal changes in the locations and areas of green spaces in the Heliopolis district between 2015 and 2024, Satellite images from the specified period were analyzed, and geostatistical analyses were conducted, focusing on the spatial distribution pattern of green spaces and vegetation using remote sensing technology. Spatial analyses, available in geographic information system (GIS) software like ArcGIS Pro, were activated to derive areas of vegetation presence in Heliopolis from satellite images, aiming to calculate the green spaces in both 2015 and 2024, identify the locations of changes, and study their spatial distribution pattern in the study area.\n\nThe study followed a spatial analysis approach based on deriving general land use layers and vegetation cover to determine green space areas and their spatial distribution pattern. Digital base maps and satellite data from Landsat for the years 2015 and 2024 as an applied model to reveal the extent of the changes' impact on temperature values in the region, reflecting on the surrounding environment, this is particularly important for specialists and decision-makers to reconsider spatial justice in distribution.\n\nThe results of the spatial analysis methods in the GIS environment confirmed the concentration and irregular distribution of tree-planting projects in the study area, achieving spatial justice in their distribution across the entire region. These methods also identified areas lacking in tree-planting projects, which should be considered when planning future projects.",
+    "keywordsEn": [
+      "GeoAI",
+      "Green Spaces Monitoring",
+      "Spatiotemporal Changes",
+      "Remote Sensing",
+      "Heliopolis"
+    ]
   },
   {
     "id": "north-delta-geoai-2024",
@@ -280,7 +406,19 @@ export const SEED_ARTICLES = [
     "lng": 31.05,
     "published": true,
     "createdAt": "2024-07-15T10:00:00Z",
-    "updatedAt": "2024-07-15T10:00:00Z"
+    "updatedAt": "2024-07-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad, Dr. Ghada Mahmoud Qamar",
+    "statusEn": "Published — Suez Canal University (Jul 2024)",
+    "journalEn": "Journal of the Faculty of Arts and Humanities, Suez Canal University, Vol. 7, Issue 50, July 2024, pp. 42–116 (ISSN: 2536-9458)",
+    "locationNameEn": "Northern Nile Delta, Egypt",
+    "abstractEn": "The Egyptian Delta has been impacted with many morphological changes in the coastline. These Coastline changes are considered one of the most geomorphological challenges affecting urban development in coastal areas. The causes of these changes vary between natural and human. Hence, this paper aims to determine the locations, size, and rates of coastal changes in the study area to evaluate their impact on development projects and making strategic decisions. Therefore, Geospatial analysis tools were used, including Artificial Intelligence techniques (Geo AI) in Geographic Information Systems (GIS), to provide accurate and effective information to analyze Spatio-Temporal changes. Methods were also used to detect the locations of these changes along the study area during the period from 1914 AD to 2024 AD. Such as Digital Shoreline Analysis Systems (DSAS).\n\nGenerally, this research contributes to providing estimations of the coastline change rates and its impact on coastal urban areas. (Geo AI) were used to predict the possibility of developing models and coastline path in the future. Also, an accurate map for the threatened areas in coastal line changes were prepared, especially after the construction of the High Dam in 1960 AD and the morphological changes resulting from it.\n\nThe study area extends to 16,466 km2, the results of the study indicated that there were very high erosion rates in many sites, amounting to about 62.1%, compared to sedimentation processes at a rate of 37.9%, but in limited areas, although the most sedimentation areas were at the west of the study area. In contrast to its east, where the sculpting processes were at fasted rates, which indicates the existence of a state of relative imbalance between the sculpting and deposition processes, and that there is a missing load of sediment that was not completely deposited, about 26.1 km2, which is considered a load that was deposited in sites outside the study area.",
+    "keywordsEn": [
+      "Northern Nile Delta",
+      "Coastline Change",
+      "DSAS",
+      "GeoAI",
+      "Urban Development"
+    ]
   },
   {
     "id": "wadi-watir-gee-2023",
@@ -306,7 +444,19 @@ export const SEED_ARTICLES = [
     "lng": 34.67,
     "published": true,
     "createdAt": "2023-10-15T10:00:00Z",
-    "updatedAt": "2023-10-15T10:00:00Z"
+    "updatedAt": "2023-10-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published — Wadi El-Nil Journal (Oct 2023)",
+    "journalEn": "Wadi El-Nil Journal for Humanities, Social and Educational Studies, Cairo University (Khartoum Branch), Vol. 40, Issue 40, October 2023, pp. 951–978",
+    "locationNameEn": "Wadi Watir Basin, South Sinai, Egypt",
+    "abstractEn": "This research focuses on the utilization of artificial intelligence for deriving areas at risk of flash floods in the Wadi Watir basin, located in the southern part of the Sinai Peninsula, Egypt, through the Google Earth Engine platform. The study aims to produce a map of areas susceptible to flash floods and their severity levels by working with data servers provided by Google and implementing flood mapping algorithms systematically. The study has yielded several important findings, including:\n\nDetermining the feasibility of employing artificial intelligence for mapping flash flood hazard areas, given the availability of spatial data.\n\nEmphasizing the reliance on Flood Mapping Algorithms (FMAs) for precise tracking and monitoring of flash flood-prone locations, especially with access to more accurate spatial information",
+    "keywordsEn": [
+      "Google Earth Engine",
+      "Artificial Intelligence",
+      "Flash Floods",
+      "Wadi Watir",
+      "South Sinai"
+    ]
   },
   {
     "id": "aqaba-dhalaa-asir-2023",
@@ -332,7 +482,20 @@ export const SEED_ARTICLES = [
     "lng": 42.45,
     "published": true,
     "createdAt": "2023-08-15T10:00:00Z",
-    "updatedAt": "2023-08-15T10:00:00Z"
+    "updatedAt": "2023-08-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published — Damietta University (Aug 2023)",
+    "journalEn": "Scientific Journal of the Faculty of Arts, Damietta University, Vol. 12, Issue 4, August 2023, pp. 105–175 (ISSN: 2314-8519)",
+    "locationNameEn": "Aqaba Dhalaa Road, Asir, Saudi Arabia",
+    "abstractEn": "The movement of rock materials on slope surfaces is one of the most significant geomorphological hazards in mountainous areas. It reflects the surrounding natural conditions experienced by the slope, especially the \"Aqaba Dhalaa Road Slopes\" located in the Asir region. This road serves as one of the main entrances to the city of Abha, the capital of Asir, situated on the edge of the Sarawat Mountains in southwestern Saudi Arabia. Construction of the road began in 1974, and its length, along the study axis, is approximately 64.2 km, starting from Abha City on the peaks of the Sarawat Mountains, and before reaching Al-Darb City by about 10 km. The average width of the road ranges from 10 to 15 meters, almost always remaining close to the rocky edge on its eastern side, except in specific locations.\n\nThe study area covers an approximate area of 10,650 square meters. The area is characterized by intense ruggedness, with the road's slope angle not being less than 45 degrees, resulting in numerous curves. The road traverses' parts of the slopes of Wadi Qasri, Wadi Aqala, and Shu'ub Sabri. The area also features several engineering structures that have been constructed to overcome the roughness of the terrain, including three tunnels and 67 bridges. The factors influencing the movement of rock materials were examined, and the locations threatened by this hazard were identified. Several maps were prepared to illustrate the hazardous areas and the levels of risk along the road's route, which was the subject of the study. This was accomplished using advanced geographical analysis techniques and GIS technology, along with the design of multiple models to simulate the expected patterns of rock material movement and measure the velocity of rock material movement on the road slopes.\n\nModern scientific techniques such as GIS, remote sensing, map analysis, and field studies were employed to study the risk of rock material movement on slope surfaces and explore methods of protecting the road from hazards. ArcGIS Pro software, including spatial analysis tools and deep learning models, was used to analyze satellite images. Various digital processing techniques were also applied to satellite images. The study concluded by identifying a total of 771 locations threatened by rock material movement, with an estimated speed of more than 500 meters per minute for the expected rockfall. The most common types of rock material movement were rock collapse, rock slide, and rockfall. These findings emphasize the urgent need to take technical measures to address this problem as quickly as possible in order to secure the road path and ensure the safety of road users, both citizens and residents.",
+    "keywordsEn": [
+      "Rockfall Hazards",
+      "Mass Movement",
+      "Aqaba Dhalaa",
+      "Asir",
+      "Deep Learning",
+      "GIS"
+    ]
   },
   {
     "id": "new-cairo-3d-flood-2022",
@@ -357,7 +520,19 @@ export const SEED_ARTICLES = [
     "lng": 31.4913,
     "published": true,
     "createdAt": "2022-10-15T10:00:00Z",
-    "updatedAt": "2022-10-15T10:00:00Z"
+    "updatedAt": "2022-10-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published — Port Said University (Oct 2022)",
+    "journalEn": "Journal of the Faculty of Arts, Port Said University, Vol. 22, Issue 22 (Part 1), October 2022, pp. 394–459 (ISSN: 2356-6493)",
+    "locationNameEn": "New Cairo City, Egypt",
+    "abstractEn": "Flash flood is considered one of the natural problems that threaten the development work. This research is concerned with studying the dangers of flash floods in one of the most important cities of the Greater Cairo Region, which is the city of New Cairo, through the use of advanced hydrological methods and techniques to simulate the danger of flash flood flow within the work of spatial modeling, which is one of the recent trends in the field of Geomatics.\n\nThis is to reach an accurate identification of the areas threatened by the danger of flash flood flow and their classifications according to the degrees of danger and the extent of their impact on the constructions, utilities, infrastructure and all human activities that obstruct the path of the flash flood flow. The study area occupies an area of 420.5 km2, and the city of New Cairo was built on 73.9% of the study area, on a large group of drainage basins, whose number is fourteen (14) ones descending from the southern edge towards the north and northwest. The area was hit by several rainstorms during the past 36 years, which prompted the researcher to study the region more accurately through the application on one of the rainstorms to determine the extent of danger upon the city and its geospatial dimensions.\n\nThe study has reached many important points in addressing and evaluating the risk of flash flood flow in the study area, some of them are related to digital elevation models, others are related to the application of more accurate and effective techniques, and others are aimed at laying foundations and awareness-raising applications for the local civil society in particular. This is in addition to some organizational procedures that are inevitable to ward off the dangers of flash flood flow from the new urban areas.",
+    "keywordsEn": [
+      "Flash Floods",
+      "New Cairo",
+      "3D Hydrological Modeling",
+      "Geomorphometry",
+      "Geomatics"
+    ]
   },
   {
     "id": "buraidah-hydroponics-2020",
@@ -382,7 +557,19 @@ export const SEED_ARTICLES = [
     "lng": 43.975,
     "published": true,
     "createdAt": "2020-06-15T10:00:00Z",
-    "updatedAt": "2020-06-15T10:00:00Z"
+    "updatedAt": "2020-06-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published — Menoufia University (2020)",
+    "journalEn": "Journal of Research, Faculty of Arts, Menoufia University, Issue 122, 2020",
+    "locationNameEn": "Buraidah City, Qassim, Saudi Arabia",
+    "abstractEn": "This study explores the capabilities of geospatial technologies, GIS, and remote sensing in monitoring and assessing the potential environmental impacts of hydroponic agriculture projects in Buraidah City, Al-Qassim Region, Saudi Arabia.",
+    "keywordsEn": [
+      "Geospatial Technologies",
+      "Hydroponic Agriculture",
+      "Environmental Assessment",
+      "Buraidah",
+      "Qassim"
+    ]
   },
   {
     "id": "wadi-elgemal-2d-2020",
@@ -407,7 +594,19 @@ export const SEED_ARTICLES = [
     "lng": 35.09,
     "published": true,
     "createdAt": "2020-01-15T10:00:00Z",
-    "updatedAt": "2020-01-15T10:00:00Z"
+    "updatedAt": "2020-01-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad et al.",
+    "statusEn": "Published — Arab Journal of Geographical Studies AIESA (Jan 2020)",
+    "journalEn": "Arab Journal of Geographical Studies (AIESA), Vol. 3, Issue 4, January 2020",
+    "locationNameEn": "Wadi El-Gemal Basin, Red Sea, Egypt",
+    "abstractEn": "Applies 2D hydrological modeling and geomatics techniques to analyze flash flood runoff dynamics and evaluate flood hazard zones in Wadi El-Gemal Basin along the Red Sea coast of Egypt.",
+    "keywordsEn": [
+      "2D Hydrological Modeling",
+      "Flash Floods",
+      "Wadi El-Gemal",
+      "Red Sea",
+      "Geomatics"
+    ]
   },
   {
     "id": "wadi-ghadir-2019",
@@ -432,7 +631,19 @@ export const SEED_ARTICLES = [
     "lng": 34.98,
     "published": true,
     "createdAt": "2019-02-15T10:00:00Z",
-    "updatedAt": "2019-02-15T10:00:00Z"
+    "updatedAt": "2019-02-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad et al.",
+    "statusEn": "Published — 2nd Intl. Geographical Conference, Menoufia (2019)",
+    "journalEn": "Journal of the Center for Geographical & Cartographic Research, Menoufia University (Feb 2019)",
+    "locationNameEn": "Wadi Ghadir Basin, Red Sea, Egypt",
+    "abstractEn": "Analyzes flash flood hazards in Wadi Ghadir Basin along the Red Sea coast using GIS-based spatial modeling to identify high-risk zones and guide sustainable protection measures.",
+    "keywordsEn": [
+      "Flash Flood Hazards",
+      "Spatial Modeling",
+      "Wadi Ghadir",
+      "Red Sea",
+      "GIS"
+    ]
   },
   {
     "id": "ain-sokhna-indicators-2018",
@@ -457,7 +668,19 @@ export const SEED_ARTICLES = [
     "lng": 32.32,
     "published": true,
     "createdAt": "2018-09-15T10:00:00Z",
-    "updatedAt": "2018-09-15T10:00:00Z"
+    "updatedAt": "2018-09-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad et al.",
+    "statusEn": "Published — Zagazig University (Issue 85, 2018)",
+    "journalEn": "Journal of the Faculty of Arts, Zagazig University, Issue 85, 2018",
+    "locationNameEn": "Ain Sokhna, Suez, Egypt",
+    "abstractEn": "Evaluates the geomorphological indicators controlling rockfall hazard degrees through applied slope models along the coastal highway in the Ain Sokhna area using GIS and remote sensing.",
+    "keywordsEn": [
+      "Rockfall",
+      "Geomorphological Indicators",
+      "Ain Sokhna",
+      "Coastal Highway",
+      "GIS"
+    ]
   },
   {
     "id": "ain-sokhna-rockfall-2018",
@@ -482,7 +705,19 @@ export const SEED_ARTICLES = [
     "lng": 32.35,
     "published": true,
     "createdAt": "2018-06-15T10:00:00Z",
-    "updatedAt": "2018-06-15T10:00:00Z"
+    "updatedAt": "2018-06-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad et al.",
+    "statusEn": "Published — Zagazig University (Issue 84, 2018)",
+    "journalEn": "Journal of the Faculty of Arts, Zagazig University, Issue 84, 2018",
+    "locationNameEn": "Ain Sokhna Slopes, Egypt",
+    "abstractEn": "Investigates rockfall hazard dynamics, spatial distribution, and direct impacts on the coastal road in the Ain Sokhna area combining remote sensing, GIS analytics, and field investigations.",
+    "keywordsEn": [
+      "Rockfall Hazards",
+      "Applied Geomorphology",
+      "Ain Sokhna",
+      "Remote Sensing",
+      "GIS"
+    ]
   },
   {
     "id": "phd-thesis-2018",
@@ -507,7 +742,19 @@ export const SEED_ARTICLES = [
     "lng": 32.335,
     "published": true,
     "createdAt": "2018-01-15T10:00:00Z",
-    "updatedAt": "2018-01-15T10:00:00Z"
+    "updatedAt": "2018-01-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "PhD Dissertation — Helwan University (2018)",
+    "journalEn": "PhD Dissertation, Dept. of Geography & GIS, Faculty of Arts, Helwan University, 2018",
+    "locationNameEn": "Ain Sokhna Area, Egypt",
+    "abstractEn": "Doctoral dissertation in Applied Geomorphology, GIS, and Remote Sensing analyzing slope rockfall hazards along the coastal road in Ain Sokhna and developing geospatial hazard assessment and highway protection models.",
+    "keywordsEn": [
+      "PhD Dissertation",
+      "Rockfall Hazards",
+      "Ain Sokhna",
+      "Applied Geomorphology",
+      "Helwan University"
+    ]
   },
   {
     "id": "msc-thesis-2012",
@@ -532,7 +779,19 @@ export const SEED_ARTICLES = [
     "lng": 35.4,
     "published": true,
     "createdAt": "2012-06-15T10:00:00Z",
-    "updatedAt": "2012-06-15T10:00:00Z"
+    "updatedAt": "2012-06-15T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "M.A. Thesis — Helwan University (2012)",
+    "journalEn": "M.A. Thesis, Dept. of Geography & GIS, Faculty of Arts, Helwan University, 2012",
+    "locationNameEn": "Marsa Alam – Shalateen, Red Sea, Egypt",
+    "abstractEn": "Master's thesis in Applied Geomorphology examining natural geomorphological hazards (flash floods, slope mass movements, and coastal processes) between Marsa Alam and Shalateen along the Red Sea coast using GIS and remote sensing.",
+    "keywordsEn": [
+      "Master Thesis",
+      "Geomorphological Hazards",
+      "Marsa Alam",
+      "Shalateen",
+      "Red Sea"
+    ]
   },
   {
     "id": "book-gis-databases-2022",
@@ -556,7 +815,18 @@ export const SEED_ARTICLES = [
     "lng": null,
     "published": true,
     "createdAt": "2022-01-10T10:00:00Z",
-    "updatedAt": "2022-01-10T10:00:00Z"
+    "updatedAt": "2022-01-10T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Published Book (ISBN: 9789779099620)",
+    "journalEn": "ISBN: 9789779099620 / 2021 — Published 2022",
+    "locationNameEn": "",
+    "abstractEn": "An applied academic textbook covering the design, architecture, modeling, and management of Enterprise Geodatabases and spatial/attribute data structures in GIS environments.",
+    "keywordsEn": [
+      "Geodatabase",
+      "GIS Architecture",
+      "Spatial Databases",
+      "Textbook"
+    ]
   },
   {
     "id": "book-computing-geography-2024",
@@ -580,7 +850,18 @@ export const SEED_ARTICLES = [
     "lng": null,
     "published": true,
     "createdAt": "2024-01-10T10:00:00Z",
-    "updatedAt": "2024-01-10T10:00:00Z"
+    "updatedAt": "2024-01-10T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Book (In Press — 2024)",
+    "journalEn": "Academic Textbook — Dept. of Geography & GIS",
+    "locationNameEn": "",
+    "abstractEn": "University textbook introducing computer fundamentals, digital spatial workflows, data processing, and cartographic software applications for geography students and researchers.",
+    "keywordsEn": [
+      "Computing in Geography",
+      "Geomatics",
+      "Digital Cartography",
+      "Textbook"
+    ]
   },
   {
     "id": "book-env-geo-gis-2023",
@@ -604,7 +885,18 @@ export const SEED_ARTICLES = [
     "lng": null,
     "published": true,
     "createdAt": "2023-03-10T10:00:00Z",
-    "updatedAt": "2023-03-10T10:00:00Z"
+    "updatedAt": "2023-03-10T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Book (In Press — 2023)",
+    "journalEn": "Academic Book — Environmental Geography & GIS",
+    "locationNameEn": "",
+    "abstractEn": "Presents the theoretical foundations and applied methodologies of Environmental Geography, demonstrating how GIS and remote sensing support environmental monitoring and hazard assessment.",
+    "keywordsEn": [
+      "Environmental Geography",
+      "Remote Sensing",
+      "Environmental Monitoring",
+      "GIS"
+    ]
   },
   {
     "id": "book-egypt-dev-geo-2023",
@@ -628,6 +920,17 @@ export const SEED_ARTICLES = [
     "lng": 30.8025,
     "published": true,
     "createdAt": "2023-01-10T10:00:00Z",
-    "updatedAt": "2023-01-10T10:00:00Z"
+    "updatedAt": "2023-01-10T10:00:00Z",
+    "authorsEn": "Dr. Sobhi Abdulhamid Abduljawwad",
+    "statusEn": "Book (In Press — 2023)",
+    "journalEn": "Academic Book — Regional & Developmental Geography",
+    "locationNameEn": "Arab Republic of Egypt",
+    "abstractEn": "Examines Egypt's physical and human geographic foundations from a contemporary developmental and spatial-planning perspective, highlighting regional potentials and sustainable development challenges.",
+    "keywordsEn": [
+      "Geography of Egypt",
+      "Sustainable Development",
+      "Regional Planning",
+      "Academic Book"
+    ]
   }
 ];
