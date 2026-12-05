@@ -633,6 +633,15 @@ async function openArticleReader(id) {
 // ============================================================================
 // Auth & Admin UI
 // ============================================================================
+function shortDisplayName(name) {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return state.lang === "en" ? "Account" : "حسابي";
+  if (/^(د\.?|أ\.?د\.?|أ\.?م\.?د\.?|م\.?|Dr\.?|Prof\.?)$/i.test(parts[0]) && parts[1]) {
+    return `${parts[0]} ${parts[1]}`;
+  }
+  return parts[0];
+}
+
 function updateAuthUI() {
   const authBtn = document.getElementById("authNavBtn");
   const adminBtn = document.getElementById("adminNavBtn");
@@ -644,7 +653,7 @@ function updateAuthUI() {
   const isAdmin = isAdminUser(state.user);
 
   if (state.user) {
-    authBtn.textContent = state.user.displayName.split(" ")[0] || "حسابي";
+    authBtn.textContent = shortDisplayName(state.user.displayName);
     loggedInView.classList.remove("hidden");
     loggedOutView.classList.add("hidden");
     document.getElementById("userDisplayName").textContent = state.user.displayName;

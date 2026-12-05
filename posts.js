@@ -781,6 +781,15 @@ function applyLanguage() {
   renderPosts();
 }
 
+function shortDisplayName(name) {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return state.lang === "en" ? "Account" : "حسابي";
+  if (/^(د\.?|أ\.?د\.?|أ\.?م\.?د\.?|م\.?|Dr\.?|Prof\.?)$/i.test(parts[0]) && parts[1]) {
+    return `${parts[0]} ${parts[1]}`;
+  }
+  return parts[0];
+}
+
 function updateAuthUI() {
   const admin = isAdmin(state.user);
   const authBtn = document.getElementById("authNavBtn");
@@ -789,7 +798,7 @@ function updateAuthUI() {
   document.getElementById("loggedInView").classList.toggle("hidden", !state.user);
   document.getElementById("loggedOutView").classList.toggle("hidden", Boolean(state.user));
   if (state.user) {
-    authBtn.textContent = state.user.displayName.split(" ")[0] || "Account";
+    authBtn.textContent = shortDisplayName(state.user.displayName);
     document.getElementById("userDisplayName").textContent = state.user.displayName;
     document.getElementById("userDisplayEmail").textContent = state.user.email;
     document.getElementById("userRoleTag").textContent = admin ? "مسؤول المنصة / Admin" : "عضو مشترك / Member";
