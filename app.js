@@ -72,6 +72,7 @@ function applyLanguage() {
   setText(".brand-text strong", t("brandTitle"));
   setText(".brand-text small", t("brandSub"));
   setText('.nav-links a[href="#research"]', t("navResearch"));
+  setText('.nav-links a[href="posts.html"]', t("navPosts"));
   setText('.nav-links a[href="#gis-map"]', t("navMap"));
   setText('.nav-links a[href="#cv"]', t("navCv"));
   setText('.nav-links a[href="#subscribe"]', t("navSubscribe"));
@@ -137,6 +138,7 @@ function applyLanguage() {
   const footP = document.querySelector(".footer-inner p");
   if (footP) footP.innerHTML = `© <span id="yearNow">${new Date().getFullYear()}</span> ${escapeHtml(t("footerCopy"))}`;
   setText('.footer-links a[href="#research"]', t("navResearch"));
+  setText('.footer-links a[href="posts.html"]', t("navPosts"));
   setText('.footer-links a[href="#gis-map"]', t("navMap"));
   setText('.footer-links a[href="#cv"]', t("navCv"));
   setText('.footer-links a[href="#subscribe"]', t("navSubscribe"));

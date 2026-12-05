@@ -37,6 +37,44 @@ rules_version = '2';
 //   - createdAt: timestamp (required, immutable, == request.time on create)
 //   - updatedAt: timestamp (optional on update only, == request.time)
 //
+// Collection: posts
+// Document ID: {postId} (auto-generated or slug)
+// Fields:
+//   - title: string (required, 3..250 chars) - Primary post title
+//   - category: string (required, 2..80 chars) - Post category
+//   - body: string (required, 10..8000 chars) - Primary post content
+//   - published: bool (required) - Public visibility flag
+//   - createdAt: timestamp (required, immutable on update) - Creation time
+//   - updatedAt: timestamp (required) - Last modification time
+//   - titleEn: string (optional, 0..250 chars) - English post title
+//   - bodyEn: string (optional, 0..8000 chars) - English post content
+//   - tags: list (optional, size <= 12) - Topic tags
+//   - linkUrl: string (optional, 0..500 chars, empty or https://) - External resource URL
+//   - imageUrl: string (optional, 0..500 chars, empty or https://) - Cover image URL
+//   - authorName: string (optional, 0..120 chars) - Author display name
+//
+// Subcollection: posts/{postId}/comments
+// Document ID: {commentId} (auto-generated)
+// Fields:
+//   - authorUid: string (required, immutable, == request.auth.uid on create)
+//   - authorName: string (required, immutable, 1..120 chars) - Denormalized name
+//   - body: string (required, 2..1500 chars) - Comment text
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//   - updatedAt: timestamp (optional on update only, == request.time)
+//
+// Subcollection: posts/{postId}/reactions (Non-PII engagement flags only)
+// Document ID: {userId} (Firebase Auth UID)
+// Fields:
+//   - liked: bool (required) - Whether user liked the post
+//   - bookmarked: bool (required) - Whether user bookmarked the post
+//   - updatedAt: timestamp (required, == request.time) - Reaction timestamp
+//
+// Subcollection: posts/{postId}/events (Non-PII engagement analytics only)
+// Document ID: {eventId} (auto-generated)
+// Fields:
+//   - type: string (required, enum: 'view' | 'share') - Engagement event type
+//   - createdAt: timestamp (required, == request.time) - Event timestamp
+//
 // Collection: subscribers (Contains PII - Admin read/delete only)
 // Document ID: {subscriberId} (auto-generated)
 // Fields:
@@ -203,6 +241,12 @@ service cloud.firestore {
              get(/databases/$(database)/documents/articles/$(articleId)).data.published == true;
     }
 
+    // Verify parent post exists and is publicly published (blocks orphaned subcollections)
+    function isParentPostPublished(postId) {
+      return exists(/databases/$(database)/documents/posts/$(postId)) &&
+             get(/databases/$(database)/documents/posts/$(postId)).data.published == true;
+    }
+
     // ===============================================================
     // Domain Validators (Used in BOTH create and update rules)
     // ===============================================================
@@ -293,6 +337,46 @@ service cloud.firestore {
              data.updatedAt is timestamp;
     }
 
+    function isValidPost(data) {
+      return hasOnlyAllowedFields([
+               'title', 'category', 'body', 'published', 'createdAt', 'updatedAt',
+               'titleEn', 'bodyEn', 'tags', 'linkUrl', 'imageUrl', 'authorName'
+             ]) &&
+             hasRequiredFields([
+               'title', 'category', 'body', 'published', 'createdAt', 'updatedAt'
+             ]) &&
+             validStringLength(data, 'title', 3, 250) &&
+             validStringLength(data, 'category', 2, 80) &&
+             validStringLength(data, 'body', 10, 8000) &&
+             data.published is bool &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             isValidOptionalString(data, 'titleEn', 0, 250) &&
+             isValidOptionalString(data, 'bodyEn', 0, 8000) &&
+             isValidOptionalList(data, 'tags', 12) &&
+             isValidOptionalHttpsUrl(data, 'linkUrl', 500) &&
+             isValidOptionalHttpsUrl(data, 'imageUrl', 500) &&
+             isValidOptionalString(data, 'authorName', 0, 120);
+    }
+
+    function isValidPostReaction(data) {
+      return hasOnlyAllowedFields(['liked', 'bookmarked', 'updatedAt']) &&
+             hasRequiredFields(['liked', 'bookmarked', 'updatedAt']) &&
+             data.liked is bool &&
+             data.bookmarked is bool &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    function isValidPostEvent(data) {
+      return hasOnlyAllowedFields(['type', 'createdAt']) &&
+             hasRequiredFields(['type', 'createdAt']) &&
+             data.type is string &&
+             data.type in ['view', 'share'] &&
+             data.createdAt is timestamp &&
+             data.createdAt == request.time;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -320,6 +404,53 @@ service cloud.firestore {
                          isValidCommentUpdate(request.resource.data);
         allow delete: if (isAuthenticated() && request.auth.uid == resource.data.authorUid) ||
                          isAdmin();
+      }
+    }
+
+    // Scientific Posts & Follower Engagement Analytics
+    // Public queries MUST filter by where('published', '==', true).
+    match /posts/{postId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidPost(request.resource.data);
+      allow update: if isAdmin() &&
+                       isValidPost(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['createdAt']) &&
+                       request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+
+      // Post Discussion Comments (Scoped to published parent post)
+      match /comments/{commentId} {
+        allow read: if isParentPostPublished(postId) || isAdmin();
+        allow create: if isAuthenticated() &&
+                         isParentPostPublished(postId) &&
+                         isValidCommentCreate(request.resource.data);
+        allow update: if isAuthenticated() &&
+                         request.auth.uid == resource.data.authorUid &&
+                         isParentPostPublished(postId) &&
+                         isValidCommentUpdate(request.resource.data);
+        allow delete: if (isAuthenticated() && request.auth.uid == resource.data.authorUid) ||
+                         isAdmin();
+      }
+
+      // Post Reactions (Non-PII flags only: liked, bookmarked, updatedAt)
+      match /reactions/{userId} {
+        allow read: if isParentPostPublished(postId) || isAdmin();
+        allow create: if isOwner(userId) &&
+                         isParentPostPublished(postId) &&
+                         isValidPostReaction(request.resource.data);
+        allow update: if isOwner(userId) &&
+                         isParentPostPublished(postId) &&
+                         isValidPostReaction(request.resource.data);
+        allow delete: if isOwner(userId) || isAdmin();
+      }
+
+      // Post Engagement Analytics Events (Non-PII: view/share + server timestamp)
+      match /events/{eventId} {
+        allow read: if isParentPostPublished(postId) || isAdmin();
+        allow create: if isParentPostPublished(postId) &&
+                         isValidPostEvent(request.resource.data);
+        allow update: if false;
+        allow delete: if isAdmin();
       }
     }
 

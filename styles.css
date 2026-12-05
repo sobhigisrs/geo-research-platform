@@ -677,8 +677,143 @@ input:focus, select:focus, textarea:focus {
 .data-table th { background: #efe9d6; color: var(--green-banner); }
 
 @media (max-width: 860px) {
-  .hero-grid, .subscribe-box, .about-grid, .admin-form-grid, .cv-header, .cv-two-col { grid-template-columns: 1fr; }
+  .hero-grid, .subscribe-box, .about-grid, .admin-form-grid, .cv-header, .cv-two-col, .charts-grid { grid-template-columns: 1fr; }
   .controls-bar { grid-template-columns: 1fr; }
+}
+
+/* Posts & Follower Engagement Analytics */
+.analytics-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--green-deep);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.35rem;
+}
+.kpi-label {
+  font-size: 0.84rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.kpi-card strong {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  color: var(--green-banner);
+}
+.charts-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 1.15rem;
+  margin-bottom: 1.4rem;
+}
+.chart-card,
+.analytics-table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  box-shadow: var(--shadow);
+}
+.chart-card h3,
+.analytics-table-card h3 {
+  margin: 0 0 0.9rem;
+  font-size: 1.02rem;
+  color: var(--green-banner);
+}
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 280px;
+}
+.analytics-table-card .data-table a {
+  color: var(--green-deep);
+  font-weight: 700;
+}
+.analytics-table-card .data-table a:hover {
+  text-decoration: underline;
+}
+
+.posts-feed-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+  margin-top: 1.1rem;
+}
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--green-deep);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.45rem;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 0.55rem;
+}
+.post-card h3 {
+  margin: 0.15rem 0 0.2rem;
+  font-size: 1.16rem;
+  color: var(--green-banner);
+  line-height: 1.45;
+}
+.post-body {
+  white-space: pre-line;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.65rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+.react-btn {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--green-banner);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.36rem 0.85rem;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+.react-btn:hover {
+  background: var(--green-soft);
+  border-color: var(--green-deep);
+}
+.react-btn.active {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: #fff;
+}
+.post-comments-drawer {
+  margin-top: 0.6rem;
+  padding: 0.95rem 1rem;
+  background: #f8f5ea;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.post-comments-drawer textarea {
+  width: 100%;
+  font-family: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  resize: vertical;
 }
 
 /* Executive Interactive CV */

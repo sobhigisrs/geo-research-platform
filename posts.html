@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنشورات وتحليلات التفاعل | منصة د. صبحي عبد الحميد</title>
+  <meta name="description" content="صفحة المنشورات العلمية والمهنية وتحليلات تفاعلات المتابعين — د. صبحي عبد الحميد عبد الجواد، الجغرافيا التطبيقية ونظم المعلومات الجغرافية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#posts-main">انتقال إلى المنشورات</a>
+
+  <!-- Shared Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#E7B94B" stroke-width="2"/>
+            <ellipse cx="18" cy="18" rx="8" ry="16" stroke="#E7B94B" stroke-width="1.4"/>
+            <path d="M2 18h32M5 11h26M5 25h26" stroke="#E7B94B" stroke-width="1.3"/>
+            <circle cx="18" cy="18" r="3" fill="#E7B94B"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="pBrandTitle">منصة د. صبحي عبد الحميد</strong>
+          <small id="pBrandSub">الجغرافيا الطبيعية • GIS • الاستشعار عن بعد</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="index.html#research" data-i18n="navResearch">الأبحاث والدراسات</a>
+        <a href="posts.html" aria-current="page" data-i18n="navPosts" style="color:var(--gold-light);text-decoration:underline;text-underline-offset:6px;">المنشورات والتحليلات</a>
+        <a href="index.html#gis-map" data-i18n="navMap">خريطة مناطق الدراسة</a>
+        <a href="index.html#cv" data-i18n="navCv">السيرة الذاتية</a>
+        <a href="index.html#subscribe" data-i18n="navSubscribe">الاشتراك</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="langToggleBtn" class="btn btn-outline-light" type="button">EN</button>
+        <span id="modeBadge" class="mode-badge">وضع المعاينة المحلية</span>
+        <button id="newPostNavBtn" class="btn btn-gold hidden" type="button" data-i18n="newPostBtn">+ منشور جديد</button>
+        <button id="authNavBtn" class="btn btn-outline-light" type="button" data-i18n="authBtnOut">دخول / اشتراك</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="hero" style="padding:2.2rem 0;">
+    <div class="hero-contour" aria-hidden="true"></div>
+    <div class="container">
+      <span class="hero-kicker" data-i18n="postsKicker">مدونة المنشورات العلمية وتحليلات التفاعل</span>
+      <h1 data-i18n="postsHeroTitle" style="font-size:clamp(1.6rem,2.8vw,2.35rem);">المنشورات العلمية وتحليلات تفاعلات المتابعين</h1>
+      <p class="hero-lead" data-i18n="postsHeroSub" style="max-width:780px;margin-bottom:1.1rem;">
+        مساحة تفاعلية للمنشورات البحثية القصيرة، وتحديثات المؤتمرات، وأدوات GIS والبيانات المفتوحة — مع لوحة تحليلات فورية لقياس تفاعلات المتابعين (المشاهدات، الإعجابات، التعليقات، الحفظ، والمشاركات).
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#posts-feed" data-i18n="ctaBrowsePosts">تصفح المنشورات</a>
+        <a class="btn btn-outline-light" href="#analytics" data-i18n="ctaViewAnalytics">لوحة تحليلات التفاعل</a>
+        <a class="btn btn-outline-light" href="index.html" data-i18n="ctaBackHome">العودة للمنصة الرئيسية</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="posts-main">
+    <!-- Follower Engagement Analytics Section -->
+    <section id="analytics" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="analyticsTitle">تحليلات تفاعلات المتابعين (Follower Engagement Analytics)</h2>
+            <p data-i18n="analyticsSub">مؤشرات حية تُحدّث تلقائياً مع كل مشاهدة أو إعجاب أو تعليق أو حفظ أو مشاركة على المنشورات.</p>
+          </div>
+          <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+            <button id="exportAnalyticsCsvBtn" class="btn btn-outline-dark" type="button" data-i18n="exportCsv">تصدير تقرير التفاعلات (CSV)</button>
+          </div>
+        </div>
+
+        <div class="analytics-kpis">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpiPosts">إجمالي المنشورات</span>
+            <strong id="kpiPosts">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpiViews">إجمالي المشاهدات</span>
+            <strong id="kpiViews">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpiEngagements">إجمالي التفاعلات</span>
+            <strong id="kpiEngagements">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpiRate">معدل التفاعل</span>
+            <strong id="kpiRate">0%</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpiComments">التعليقات العلمية</span>
+            <strong id="kpiComments">0</strong>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3 data-i18n="chartBarTitle">تفاعلات المتابعين حسب المنشور</h3>
+            <div class="chart-canvas-wrap">
+              <canvas id="postsBarChart" aria-label="رسم بياني لتفاعلات المنشورات"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3 data-i18n="chartPieTitle">توزيع أنواع التفاعل</h3>
+            <div class="chart-canvas-wrap">
+              <canvas id="engagementDoughnutChart" aria-label="رسم دائري لتوزيع أنواع التفاعلات"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="analytics-table-card">
+          <h3 data-i18n="tablePerfTitle">جدول أداء المنشورات وترتيب التفاعل</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thPost">المنشور</th>
+                  <th data-i18n="thCat">التصنيف</th>
+                  <th data-i18n="thViews">المشاهدات</th>
+                  <th data-i18n="thLikes">الإعجابات</th>
+                  <th data-i18n="thComments">التعليقات</th>
+                  <th data-i18n="thBookmarks">الحفظ</th>
+                  <th data-i18n="thShares">المشاركات</th>
+                  <th data-i18n="thRate">معدل التفاعل</th>
+                </tr>
+              </thead>
+              <tbody id="analyticsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Posts Feed Section -->
+    <section id="posts-feed" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="feedTitle">موجز المنشورات العلمية والمهنية</h2>
+            <p data-i18n="feedSub">تفاعل مع المنشورات بالإعجاب أو الحفظ أو المشاركة، أو أضف تعليقك العلمي للنقاش المباشر.</p>
+          </div>
+          <button id="openComposerBtn" class="btn btn-primary hidden" type="button" data-i18n="newPostBtn">+ منشور جديد</button>
+        </div>
+
+        <div class="controls-bar">
+          <input id="postSearchInput" type="search" placeholder="ابحث داخل المنشورات والوسوم..." aria-label="بحث في المنشورات" />
+          <select id="postSortSelect" aria-label="ترتيب المنشورات">
+            <option value="newest" data-i18n="sortNewest">الأحدث أولاً</option>
+            <option value="mostEngaged" data-i18n="sortMostEngaged">الأعلى تفاعلاً</option>
+            <option value="mostViewed" data-i18n="sortMostViewed">الأكثر مشاهدة</option>
+          </select>
+        </div>
+
+        <div id="postCategoryChips" class="chips" role="tablist">
+          <button class="chip active" data-pcat="الكل" type="button">الكل</button>
+          <button class="chip" data-pcat="ملاحظات GIS وGeoAI" type="button">ملاحظات GIS وGeoAI</button>
+          <button class="chip" data-pcat="أخبار المؤتمرات" type="button">أخبار المؤتمرات</button>
+          <button class="chip" data-pcat="بيانات مفتوحة وأدوات" type="button">بيانات مفتوحة وأدوات</button>
+          <button class="chip" data-pcat="خواطر بحثية" type="button">خواطر بحثية</button>
+        </div>
+
+        <div id="postsList" class="posts-feed-grid" aria-live="polite"></div>
+        <p id="postsEmpty" class="empty-state hidden" data-i18n="postsEmpty">لا توجد منشورات مطابقة لبحثك حالياً.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p id="pFooterCopy">© <span id="yearNow"></span> منصة د. صبحي عبد الحميد للبحوث الجغرافية ونظم المعلومات الجغرافية.</p>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="ctaBackHome">الرئيسية</a>
+        <a href="#analytics" data-i18n="ctaViewAnalytics">التحليلات</a>
+        <a href="index.html#cv" data-i18n="navCv">السيرة الذاتية</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Post Composer Modal (Admin Only) -->
+  <div id="composerModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+    <div class="modal-backdrop" data-close="composerModal"></div>
+    <div class="modal-panel modal-lg">
+      <button class="modal-close" type="button" data-close="composerModal" aria-label="إغلاق">×</button>
+      <h2 id="composerTitle" data-i18n="composerTitle">إضافة أو تعديل منشور علمي</h2>
+      <form id="postForm" class="admin-form-grid" style="margin-top:0.8rem;">
+        <input id="postId" type="hidden" />
+        <div class="field span-2">
+          <label for="postTitleAr">عنوان المنشور (بالعربية) *</label>
+          <input id="postTitleAr" type="text" required minlength="3" maxlength="250" />
+        </div>
+        <div class="field span-2">
+          <label for="postTitleEn">عنوان المنشور (بالإنجليزية — اختياري)</label>
+          <input id="postTitleEn" type="text" dir="ltr" maxlength="250" />
+        </div>
+        <div class="field">
+          <label for="postCategory">التصنيف *</label>
+          <select id="postCategory" required>
+            <option value="ملاحظات GIS وGeoAI">ملاحظات GIS وGeoAI</option>
+            <option value="أخبار المؤتمرات">أخبار المؤتمرات</option>
+            <option value="بيانات مفتوحة وأدوات">بيانات مفتوحة وأدوات</option>
+            <option value="خواطر بحثية">خواطر بحثية</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="postTags">الوسوم (مفصولة بفاصلة ،)</label>
+          <input id="postTags" type="text" placeholder="GIS، بورسعيد، GEE" />
+        </div>
+        <div class="field span-2">
+          <label for="postBodyAr">محتوى المنشور (بالعربية) *</label>
+          <textarea id="postBodyAr" rows="5" required minlength="10" maxlength="8000"></textarea>
+        </div>
+        <div class="field span-2">
+          <label for="postBodyEn">محتوى المنشور (بالإنجليزية — اختياري)</label>
+          <textarea id="postBodyEn" rows="4" dir="ltr" maxlength="8000"></textarea>
+        </div>
+        <div class="field span-2">
+          <label for="postLinkUrl">رابط مرفق / ملف Google Drive / DOI (اختياري)</label>
+          <input id="postLinkUrl" type="url" dir="ltr" placeholder="https://..." />
+        </div>
+        <div class="field span-2 checkbox-inline">
+          <label><input id="postPublished" type="checkbox" checked /> نشر المنشور للجميع فورًا</label>
+        </div>
+        <div class="span-2 form-btns">
+          <button class="btn btn-primary" type="submit">حفظ ونشر المنشور</button>
+          <button id="resetPostFormBtn" class="btn btn-outline-dark" type="button">إلغاء</button>
+          <span id="postFormStatus" class="form-status" role="status"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-panel modal-sm">
+      <button class="modal-close" type="button" data-close="authModal" aria-label="إغلاق">×</button>
+      <h2 id="authTitle">تسجيل الدخول أو إنشاء حساب</h2>
+      <div id="loggedInView" class="hidden">
+        <div class="user-box">
+          <strong id="userDisplayName"></strong>
+          <small id="userDisplayEmail"></small>
+          <span id="userRoleTag" class="pill-gold"></span>
+        </div>
+        <div class="modal-actions-col">
+          <button id="signOutBtn" class="btn btn-outline-dark" type="button">تسجيل الخروج</button>
+        </div>
+      </div>
+      <div id="loggedOutView">
+        <button id="googleSignInBtn" class="btn btn-google btn-full" type="button">المتابعة بحساب Google</button>
+        <div class="divider"><span>أو بالبريد الإلكتروني</span></div>
+        <form id="authForm">
+          <div class="field">
+            <label for="authName">الاسم الكامل</label>
+            <input id="authName" type="text" maxlength="120" placeholder="الاسم الكامل" />
+          </div>
+          <div class="field">
+            <label for="authEmail">البريد الإلكتروني</label>
+            <input id="authEmail" type="email" required placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label for="authPassword">كلمة المرور</label>
+            <input id="authPassword" type="password" required minlength="6" placeholder="6 أحرف على الأقل" />
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">دخول</button>
+        </form>
+        <div id="demoAdminBox" class="demo-box hidden">
+          <small>وضع المعاينة المحلية: جرّب الدخول كمسؤول لنشر منشورات جديدة فورًا:</small>
+          <button id="demoAdminLoginBtn" class="btn btn-gold btn-full" type="button">تجربة الدخول كمسؤول المنصة (د. صبحي)</button>
+        </div>
+        <p id="authStatus" class="form-status" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script type="module" src="posts.js"></script>
+</body>
+</html>
