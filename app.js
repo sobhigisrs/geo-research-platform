@@ -1,109 +1,12 @@
 import { ADMIN_EMAILS, FIREBASE_CONFIG, isFirebaseConfigured } from "./firebase-config.js";
+import { SEED_ARTICLES } from "./catalog-data.js";
 
 const STORAGE_KEYS = {
-  articles: "geo_platform_articles_v1",
+  articles: "geo_platform_articles_v2",
   subscribers: "geo_platform_subscribers_v1",
   comments: "geo_platform_comments_v1",
   demoUser: "geo_platform_demo_user_v1",
 };
-
-const SEED_ARTICLES = [
-  {
-    id: "portsaid-pluvial-2026",
-    title: "إطار جيومورفولوجي ديناميكي لتقييم أخطار الغرق المطري وتخطيط البنية التحتية المرنة لتصريف الأمطار في المدن الساحلية المهددة بالتغير المناخي: مدينة بورسعيد دراسة تطبيقية",
-    titleEn: "A Dynamic Geomorphological Framework for Assessing Pluvial Flood Hazards and Planning Resilient Stormwater Drainage Infrastructure in Climate-Threatened Coastal Cities: Port Said City as an Applied Study",
-    category: "الجيومورفولوجيا والأخطار",
-    year: 2026,
-    authors: "د. صبحي عبد الحميد عبد الجواد",
-    status: "بحث تطبيقي (2026)",
-    abstract:
-      "تتناول الدراسة الغرق المطري في مدينة بورسعيد بوصفه نتاجاً للتفاعل بين البيئة الجيومورفولوجية الساحلية المنبسطة المنخفضة والتوسع العمراني بالردم على حساب بحيرة المنزلة وقصور كفاءة شبكات الصرف. اعتمدت على إطار جيومورفولوجي ديناميكي متكامل يجمع بين تحليل نموذج ارتفاع هيدرولوجي حضري عالي الدقة والمؤشرات المورفومترية (انحدار الطرق، التقوس، اتجاه الجريان وتجميعه، مؤشر الرطوبة الطبوغرافي TWI) ونموذج البقع الزرقاء (Blue-Spot)، واشتقاق معامل الجريان السطحي من مرئية PlanetScope، ومحاكاة سيناريوهات المطر (15، 30، 50، 75 مم)، وتطبيق التحليل الهرمي متعدد المعايير (AHP, CR = 0.0017).\n\nكشفت النتائج عن 3,439 بؤرة زرقاء بسعة تخزينية 1.91 مليون م³، ومتوسط معامل جريان 0.774، وارتفاع مساحة الطرق المغمورة من 12.4% إلى 34.2%، وانتهت بتصميم 250 بيارة تصريف و199 وصلة ربط (24.58 كم) وتوظيف 266 موقعاً فضاء كأحواض تهدئة مطرية (NbS) وأتمتة المنهجية في أدوات GIS قابلة للتعميم.",
-    keywords: ["الغرق المطري", "الجيومورفولوجيا التطبيقية", "البقع الزرقاء", "AHP", "GIS", "بورسعيد"],
-    pdfUrl: "",
-    locationName: "مدينة بورسعيد",
-    lat: 31.2653,
-    lng: 32.3019,
-    published: true,
-    createdAt: "2026-12-05T10:00:00Z",
-    updatedAt: "2026-12-05T10:00:00Z",
-  },
-  {
-    id: "flashflood-power-assets-2026",
-    title: "النمذجة الجيومكانية لأخطار الجريان السيلي وتقييم درجات الخطورة على الأصول الكهربائية",
-    titleEn: "Geospatial Modeling of Flash Flood Hazards and Risk Assessment for Electrical Infrastructure Assets",
-    category: "الهيدرولوجيا والسيول",
-    year: 2026,
-    authors: "د. صبحي عبد الحميد عبد الجواد",
-    status: "بحث تطبيقي (2026)",
-    abstract:
-      "تركز هذه الدراسة على بناء نموذج جيومكاني متكامل لمحاكاة أخطار الجريان السيلي وتحليل المورفومتريا الهيدرولوجية للأحواض والمجاري، وربط مخرجات خطورة السيول بتوزيع الأصول الكهربائية الحيوية (المحطات والمحولات وخطوط التغذية) لتصنيف درجات التعرض والمخاطرة واقتراح تدخلات الحماية الهندسية والتخطيطية الداعمة لمتخذ القرار.",
-    keywords: ["الجريان السيلي", "النمذجة الجيومكانية", "الأصول الكهربائية", "تقييم المخاطر", "GIS"],
-    pdfUrl: "",
-    locationName: "مناطق الدراسة الهيدرولوجية",
-    lat: 29.9668,
-    lng: 32.5498,
-    published: true,
-    createdAt: "2026-11-23T10:00:00Z",
-    updatedAt: "2026-11-23T10:00:00Z",
-  },
-  {
-    id: "greater-cairo-thermal-2026",
-    title: "التحولات الحرارية في إقليم القاهرة الكبرى: تحليل مكاني وزمني باستخدام الاستشعار عن بعد ونظم المعلومات الجغرافية",
-    titleEn: "Thermal Transformations in the Greater Cairo Region: Spatio-Temporal Analysis Using Remote Sensing and GIS",
-    category: "المناخ الحضري",
-    year: 2026,
-    authors: "د. صبحي عبد الحميد عبد الجواد",
-    status: "بحث تطبيقي (2026)",
-    abstract:
-      "ترصد الدراسة التحولات الحرارية والتباينات المكانية والزمنية لدرجة حرارة سطح الأرض (LST) والجزيرة الحرارية الحضرية (UHI) في إقليم القاهرة الكبرى عبر دمج بيانات الاستشعار عن بعد والسجلات المناخية (محطات الأرصاد الجوية، NASA POWER، ERA5-Land) مع حدود الوحدات الإدارية واستعمالات الأراضي، وتناقش انعكاساتها التخطيطية وسبل التخفيف الحضري.",
-    keywords: ["التحولات الحرارية", "درجة حرارة سطح الأرض LST", "الجزيرة الحرارية", "القاهرة الكبرى", "الاستشعار عن بعد"],
-    pdfUrl: "",
-    locationName: "إقليم القاهرة الكبرى",
-    lat: 30.0444,
-    lng: 31.2357,
-    published: true,
-    createdAt: "2026-09-30T10:00:00Z",
-    updatedAt: "2026-09-30T10:00:00Z",
-  },
-  {
-    id: "north-delta-geoai-2024",
-    title: "رصد التغيرات الجيومورفولوجية شمال الدلتا المصرية وأثرها على التنمية الحضرية باستخدام التقنيات الجيومكانية والذكاء الاصطناعي الجغرافي (GeoAI)",
-    titleEn: "Monitoring Geomorphological Changes in the Northern Nile Delta and Their Impact on Urban Development Using Geospatial Technologies and GeoAI",
-    category: "نظم المعلومات الجغرافية وGeoAI",
-    year: 2024,
-    authors: "د. صبحي عبد الحميد عبد الجواد، د. غادة محمود قمر",
-    status: "دراسة منشورة (2024)",
-    abstract:
-      "تتناول الدراسة رصد التغيرات الجيومورفولوجية الساحلية في شمال الدلتا المصرية خلال الفترة (1914–2024م) باستخدام نظام التحليل الرقمي لخط الساحل (DSAS) وتقنيات الذكاء الاصطناعي الجغرافي (GeoAI)، وتقدم تقديرات كمية لمعدلات النحر والترسيب والتنبؤ بمسار خط الساحل، مؤكدةً أن الديناميكية الساحلية محدد رئيس لسلامة التوسعات الحضرية شمال الدلتا.",
-    keywords: ["شمال الدلتا", "خط الساحل", "DSAS", "GeoAI", "التنمية الحضرية"],
-    pdfUrl: "",
-    locationName: "شمال الدلتا المصرية",
-    lat: 31.4820,
-    lng: 31.0850,
-    published: true,
-    createdAt: "2024-06-15T10:00:00Z",
-    updatedAt: "2024-06-15T10:00:00Z",
-  },
-  {
-    id: "blog-urban-hydro-dem",
-    title: "مقال منهجي: كيف تبني نموذج ارتفاع هيدرولوجي حضري (Urban Hydro-DEM) دقيقاً لتقييم الغرق المطري في المدن الساحلية؟",
-    titleEn: "Methodological Note: Building an Accurate Urban Hydro-DEM for Pluvial Flood Assessment in Coastal Cities",
-    category: "المدونة والمقالات",
-    year: 2026,
-    authors: "د. صبحي عبد الحميد عبد الجواد",
-    status: "مقال تطبيقي",
-    abstract:
-      "يستعرض هذا المقال الخطوات المنهجية العملية لبناء نموذج ارتفاع هيدرولوجي حضري صالح للتحليل على مستوى الشارع والمربع السكني: بدءاً من ضبط الإسقاط المتري (UTM Zone 36N / EPSG:32636) وتجنب تشويه Web Mercator، مروراً بدمج عوائق الكتل البنائية والكباري بوصفها نقاط كسر انحدار، وصولاً إلى استخلاص البقع الزرقاء (Blue Spots) وحساب عتبات المطر الحرجة والتحقق الميداني عبر ROC/AUC.",
-    keywords: ["Urban Hydro-DEM", "EPSG:32636", "Blue-Spot", "منهجية GIS", "التخطيط الحضري"],
-    pdfUrl: "",
-    locationName: "منهجية عامة — السواحل المصرية",
-    lat: 31.2001,
-    lng: 29.9187,
-    published: true,
-    createdAt: "2026-12-01T10:00:00Z",
-    updatedAt: "2026-12-01T10:00:00Z",
-  },
-];
 
 // ============================================================================
 // App State & Firebase Handles
@@ -478,8 +381,10 @@ function initMap() {
 function renderMapMarkers() {
   if (!state.map || !state.markersLayer) return;
   state.markersLayer.clearLayers();
+  const bounds = [];
   state.articles.forEach((a) => {
     if (typeof a.lat !== "number" || typeof a.lng !== "number") return;
+    bounds.push([a.lat, a.lng]);
     const marker = window.L.circleMarker([a.lat, a.lng], {
       radius: 9,
       color: "#062f28",
@@ -499,13 +404,16 @@ function renderMapMarkers() {
     marker.bindPopup(popupEl);
     marker.addTo(state.markersLayer);
   });
+  if (bounds.length > 1) {
+    state.map.fitBounds(bounds, { padding: [36, 36], maxZoom: 7 });
+  }
 }
 
 async function openArticleReader(id) {
   const a = state.articles.find((x) => x.id === id);
   if (!a) return;
   const bodyEl = document.getElementById("articleModalBody");
-  const citation = `${a.authors} (${a.year}). ${a.title}. منصة د. صبحي عبد الحميد للبحوث الجغرافية ونظم المعلومات الجغرافية.`;
+  const citation = `${a.authors} (${a.year}). ${a.title}.${a.journal ? " " + a.journal + "." : ""}`;
   const comments = await fetchComments(a.id);
 
   bodyEl.innerHTML = `
@@ -516,6 +424,7 @@ async function openArticleReader(id) {
     <h2 id="modalTitle" style="margin:0.2rem 0 0.4rem;color:var(--green-banner);">${escapeHtml(a.title)}</h2>
     ${a.titleEn ? `<p class="reader-title-en">${escapeHtml(a.titleEn)}</p>` : ""}
     <p class="muted"><strong>المؤلفون:</strong> ${escapeHtml(a.authors)} • <strong>السنة:</strong> ${escapeHtml(a.year)} ${a.locationName ? `• <strong>منطقة الدراسة:</strong> ${escapeHtml(a.locationName)}` : ""}</p>
+    ${a.journal ? `<p class="muted" style="margin-top:-0.3rem;"><strong>جهة النشر:</strong> ${escapeHtml(a.journal)}</p>` : ""}
     <div class="reader-abstract">${escapeHtml(a.abstract)}</div>
     <div class="kw-row" style="margin-top:0.85rem;">${(a.keywords || []).map((k) => `<span class="kw"># ${escapeHtml(k)}</span>`).join("")}</div>
     <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
