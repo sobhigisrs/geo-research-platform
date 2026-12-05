@@ -842,5 +842,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     downloadFile("geo-platform-subscribers.csv", csv, "text/csv;charset=utf-8");
   });
 
+  // CV Interactive Tabs & Print PDF
+  document.querySelectorAll("[data-cv-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.cvTab;
+      document.querySelectorAll("[data-cv-tab]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".cv-pane").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(`cvTab-${target}`)?.classList.remove("hidden");
+    });
+  });
+  document.getElementById("printCvBtn")?.addEventListener("click", () => {
+    window.print();
+  });
+
   await initBackend();
 });
